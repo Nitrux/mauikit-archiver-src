@@ -78,3 +78,18 @@ install(FILES
     ${CMAKE_CURRENT_BINARY_DIR}/archiver_export.h
     DESTINATION ${KDE_INSTALL_INCLUDEDIR}/MauiKit${MAUI_MAJOR_VERSION}/Archiver
     COMPONENT Devel)
+
+target_precompile_headers(${LIB_NAME} PRIVATE
+    <QDebug>
+    <QFileInfo>
+    <QObject>
+    <QString>
+)
+
+target_precompile_headers(${LIB_NAME}plugin PRIVATE
+    <QDebug>
+    <QFileInfo>
+    <QGuiApplication>
+    <QQmlEngine>
+    <QQuickWindow>
+)
