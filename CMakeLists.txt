@@ -131,7 +131,7 @@ install(EXPORT MauiKitArchiver${MAUI_MAJOR_VERSION}Targets
     NAMESPACE MauiKit${MAUI_MAJOR_VERSION}::)
 
 install(FILES "${CMAKE_CURRENT_BINARY_DIR}/archiver_version.h"
-    DESTINATION ${KDE_INSTALL_INCLUDEDIR}/MauiKit${MAUI_MAJOR_VERSION}/Accounts
+    DESTINATION ${KDE_INSTALL_INCLUDEDIR}/MauiKit${MAUI_MAJOR_VERSION}/Archiver
     COMPONENT Devel)
 
 add_definitions(-DTRANSLATION_DOMAIN="mauikitarchiver")

@@ -7,7 +7,7 @@ import org.mauikit.filebrowsing as FM
 
 import org.mauikit.archiver as Arc
 
-FM.FileListingDialog
+Maui.InfoDialog
 {
     id: control
 
@@ -50,42 +50,29 @@ FM.FileListingDialog
 
     onDestinationChanged: destinationUrl = control.ensureDestinationUrl(destination)
 
-    persistent: false
+    property var urls: []
+    property bool showList: true
 
     title: i18n("Compress")
-    template.visible: true
-    template.iconVisible: false
+    width: parent ? Math.min(implicitWidth, parent.width - leftMargin - rightMargin) : implicitWidth
+    height: parent ? Math.min(implicitHeight, parent.height - topMargin - bottomMargin) : implicitHeight
+    standardButtons: Dialog.Cancel | Dialog.Apply
 
-    actions:[
-        Action
-        {
-            text: i18n("Cancel")
-            Maui.Controls.status: Maui.Controls.Normal
-            onTriggered:
-            {
-                control.clear()
-                close()
-            }
-        },
-        Action
-        {
-            text: i18n("Create")
-            Maui.Controls.status: Maui.Controls.Positive
-            enabled: control.hasAvailableAlgorithms
-            onTriggered:
-            {
-                if(!control.validateOptions())
-                    return
+    Component.onCompleted:
+    {
+        const createButton = standardButton(Dialog.Apply)
+        createButton.text = i18n("Create")
+        createButton.enabled = Qt.binding(() => control.hasAvailableAlgorithms)
+    }
 
-                const ok = control.checkExistance(_archiveNameField.text, _locationField.text, control.currentExtension)
+    onRejected: control.clear()
+    onApplied:
+    {
+        if (!control.validateOptions() || !control.checkExistance(_archiveNameField.text, _locationField.text, control.currentExtension))
+            return
 
-                if(!ok)
-                    return
-
-                control.done(control.urls, control.destinationUrl.toString(), _archiveNameField.text, _formatBox.currentIndex)
-            }
-        }
-    ]
+        control.done(control.urls, control.destinationUrl.toString(), _archiveNameField.text, _formatBox.currentIndex)
+    }
 
     Action
     {
@@ -274,9 +261,13 @@ FM.FileListingDialog
         }
     }
 
-    Maui.PasswordField
+    Maui.TextField
     {
         id: _passwordField
+        icon.source: "lock"
+        echoMode: TextInput.Password
+        passwordMaskDelay: 0
+        inputMethodHints: Qt.ImhHiddenText | Qt.ImhSensitiveData | Qt.ImhNoPredictiveText | Qt.ImhNoAutoUppercase
         Layout.fillWidth: true
         visible: _passwordSwitch.checked
         enabled: visible
@@ -284,14 +275,68 @@ FM.FileListingDialog
         placeholderText: i18n("Enter a password")
     }
 
-    Maui.PasswordField
+    Maui.TextField
     {
         id: _confirmPasswordField
+        icon.source: "lock"
+        echoMode: TextInput.Password
+        passwordMaskDelay: 0
+        inputMethodHints: Qt.ImhHiddenText | Qt.ImhSensitiveData | Qt.ImhNoPredictiveText | Qt.ImhNoAutoUppercase
         Layout.fillWidth: true
+        Layout.bottomMargin: Maui.Style.space.medium
         visible: _passwordSwitch.checked
         enabled: visible
         Maui.Controls.title: i18n("Confirm password")
         placeholderText: i18n("Enter the password again")
+    }
+
+    property Component listDelegate: Maui.ListItemTemplate
+    {
+        width: ListView.view.width
+        height: Maui.Style.rowHeight
+        readonly property var fileInfo: FM.FM.getFileInfo(modelData)
+        label1.text: fileInfo.label
+        label3.text: Maui.Handy.formatSize(fileInfo.size)
+        rightLabels.visible: true
+        iconVisible: true
+        iconSource: fileInfo.icon
+        imageSource: fileInfo.thumbnail
+        iconSizeHint: Maui.Style.iconSizes.small
+
+        ToolButton
+        {
+            icon.name: "edit-clear"
+            onClicked:
+            {
+                const remaining = control.urls.slice()
+                remaining.splice(index, 1)
+                control.urls = remaining
+                if (remaining.length === 0)
+                    control.close()
+            }
+        }
+    }
+
+    Maui.ListBrowser
+    {
+        Layout.fillWidth: true
+        Layout.bottomMargin: Maui.Style.space.medium
+        visible: control.showList && control.urls.length > 0
+        clip: true
+        implicitHeight: Math.min(contentHeight + topPadding + bottomPadding, Maui.Style.units.gridUnit * 20)
+        model: control.urls
+        delegate: control.listDelegate
+        spacing: Maui.Style.defaultSpacing
+        leftPadding: Maui.Style.contentMargins
+        rightPadding: Maui.Style.contentMargins
+        bottomPadding: Maui.Style.contentMargins
+        verticalScrollBarPolicy: ScrollBar.AlwaysOff
+        background: Rectangle
+        {
+            color: Maui.Theme.alternateBackgroundColor
+            radius: Maui.Style.radiusV
+            border.color: Maui.Theme.highlightColor
+        }
     }
 
     function checkExistance(name, path, extension)
