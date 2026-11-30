@@ -10,6 +10,20 @@ import org.mauikit.archiver as Arc
 Maui.InfoDialog
 {
     id: control
+    padding: 0
+    spacing: Maui.Style.space.small
+    Binding
+    {
+        target: control.contentItem
+        property: "rightPadding"
+        value: Maui.Style.contentMargins + control.contentItem.effectiveScrollBarWidth
+    }
+    Binding
+    {
+        target: control.footer
+        property: "padding"
+        value: Maui.Style.contentMargins
+    }
 
     onOpened:
     {
@@ -62,7 +76,10 @@ Maui.InfoDialog
     {
         const createButton = standardButton(Dialog.Apply)
         createButton.text = i18n("Create")
-        createButton.enabled = Qt.binding(() => control.hasAvailableAlgorithms)
+        createButton.enabled = Qt.binding(() => control.hasAvailableAlgorithms
+            && _archiveNameField.text.length > 0 && control.archiveNameError.length === 0
+            && (!_passwordSwitch.checked || (_passwordField.text.length > 0
+                && _passwordField.text === _confirmPasswordField.text)))
     }
 
     onRejected: control.clear()
@@ -103,7 +120,7 @@ Maui.InfoDialog
         id: _archiveNameField
         Layout.fillWidth: true
         Maui.Controls.title: i18n("Archive name")
-        Maui.Controls.subtitle: control.archiveNameError
+        Maui.Controls.subtitle: control.archiveNameError.length > 0 ? control.archiveNameError : i18n("Name of the new archive, without its extension.")
         Maui.Controls.status: control.archiveNameError.length > 0 ? Maui.Controls.Negative : Maui.Controls.Normal
 
         onTextChanged:
@@ -117,6 +134,8 @@ Maui.InfoDialog
         id: _locationField
         Layout.fillWidth: true
         Maui.Controls.title: i18n("Destination")
+        Maui.Controls.subtitle: i18n("Folder where the archive will be created.")
+        inputMethodHints: Qt.ImhUrlCharactersOnly | Qt.ImhNoAutoUppercase
         text: control.displayPath(control.destinationUrl)
 
         onTextChanged:
@@ -165,11 +184,13 @@ Maui.InfoDialog
         }
     }
 
-    ColumnLayout
+    Maui.SectionItem
     {
         Layout.fillWidth: true
-        Layout.bottomMargin: Maui.Style.space.medium
-        spacing: Maui.Style.space.small
+        flat: true
+        leftPadding: 0
+        rightPadding: 0
+        label2.wrapMode: Text.Wrap
         visible: control.currentAlgorithm.levelEnabled === true
         enabled: visible
 
@@ -179,8 +200,8 @@ Maui.InfoDialog
             font: _levelValueLabel.font
         }
 
-        Maui.Controls.title: i18n("Compression level")
-        Maui.Controls.subtitle: i18n("Choose how aggressively the archive should be compressed")
+        label1.text: i18n("Compression level")
+        label2.text: i18n("Choose how aggressively the archive should be compressed")
 
         RowLayout
         {
@@ -272,6 +293,8 @@ Maui.InfoDialog
         visible: _passwordSwitch.checked
         enabled: visible
         Maui.Controls.title: i18n("Password")
+        Maui.Controls.status: text.length > 0 ? Maui.Controls.Normal : Maui.Controls.Negative
+        Maui.Controls.subtitle: text.length > 0 ? i18n("Protect access to the archive contents.") : i18n("Password cannot be empty.")
         placeholderText: i18n("Enter a password")
     }
 
@@ -287,6 +310,8 @@ Maui.InfoDialog
         visible: _passwordSwitch.checked
         enabled: visible
         Maui.Controls.title: i18n("Confirm password")
+        Maui.Controls.status: text !== _passwordField.text ? Maui.Controls.Negative : Maui.Controls.Normal
+        Maui.Controls.subtitle: text !== _passwordField.text ? i18n("Passwords do not match.") : i18n("Enter the same password again.")
         placeholderText: i18n("Enter the password again")
     }
 

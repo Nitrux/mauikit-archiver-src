@@ -19,6 +19,22 @@ import org.mauikit.filebrowsing as FB
 Maui.InputDialog
 {
     id: control
+    padding: 0
+    spacing: Maui.Style.space.small
+    width: parent ? Math.min(implicitWidth, parent.width - leftMargin - rightMargin) : implicitWidth
+    height: parent ? Math.min(implicitHeight, parent.height - topMargin - bottomMargin) : implicitHeight
+    Binding
+    {
+        target: control.contentItem
+        property: "rightPadding"
+        value: Maui.Style.contentMargins + control.contentItem.effectiveScrollBarWidth
+    }
+    Binding
+    {
+        target: control.footer
+        property: "padding"
+        value: Maui.Style.contentMargins
+    }
 
     /** The base directory into which the new extraction folder is created. */
     property url destination
@@ -36,6 +52,14 @@ Maui.InputDialog
     textEntry.visible: false
 
     title: i18n("Extract")
+    Component.onCompleted:
+    {
+        const extractButton = standardButton(Dialog.Ok)
+        extractButton.text = i18n("Extract")
+        extractButton.enabled = Qt.binding(() => _directoryNameField.text.trim().length > 0
+            && !control.dirExists && control.destinationPath.length > 0
+            && FB.FM.fileExists(control.destinationPath))
+    }
     message: i18n("Extract this archive into a new folder.")
 
     onOpened:
@@ -64,34 +88,42 @@ Maui.InputDialog
         id: _directoryNameField
         Layout.fillWidth: true
         Maui.Controls.title: i18n("Folder name")
+        Maui.Controls.status: text.trim().length === 0 || control.dirExists ? Maui.Controls.Negative : Maui.Controls.Normal
+        Maui.Controls.subtitle: text.trim().length === 0 ? i18n("Folder name can not be empty.")
+            : control.dirExists ? i18n("An extraction folder with the same name already exists.")
+            : i18n("Name of the new folder for the extracted files.")
         placeholderText: i18n("Extraction folder")
         onTextChanged: control.updateExistenceAlert()
     }
 
-    Label
+    Maui.SectionItem
     {
         Layout.fillWidth: true
-        text: i18n("Destination")
-        color: Maui.Theme.textColor
-    }
+        flat: true
+        leftPadding: 0
+        rightPadding: 0
+        label1.text: i18n("Destination")
+        label2.text: i18n("Choose the folder that will contain the extraction folder.")
+        label2.wrapMode: Text.Wrap
 
-    RowLayout
-    {
-        Layout.fillWidth: true
-
-        Maui.TextField
+        RowLayout
         {
-            id: _destinationField
             Layout.fillWidth: true
-            readOnly: true
-            text: control.displayPath(control.destination)
-        }
 
-        Button
-        {
-            text: i18n("Browse")
-            icon.name: "folder-open"
-            onClicked: control.pickDestination()
+            Maui.TextField
+            {
+                id: _destinationField
+                Layout.fillWidth: true
+                readOnly: true
+                text: control.displayPath(control.destination)
+            }
+
+            Button
+            {
+                text: i18n("Browse")
+                icon.name: "folder-open"
+                onClicked: control.pickDestination()
+            }
         }
     }
 
