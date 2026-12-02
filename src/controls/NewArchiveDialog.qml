@@ -85,7 +85,7 @@ Maui.InfoDialog
     onRejected: control.clear()
     onApplied:
     {
-        if (!control.validateOptions() || !control.checkExistance(_archiveNameField.text, _locationField.text, control.currentExtension))
+        if (!control.validateOptions() || !control.checkExistance(_archiveNameField.text, control.destinationUrl, control.currentExtension))
             return
 
         control.done(control.urls, control.destinationUrl.toString(), _archiveNameField.text, _formatBox.currentIndex)
@@ -115,72 +115,102 @@ Maui.InfoDialog
                                }
     }
 
-    Maui.TextField
+    Maui.SectionItem
     {
-        id: _archiveNameField
         Layout.fillWidth: true
-        Maui.Controls.title: i18n("Archive name")
-        Maui.Controls.subtitle: control.archiveNameError.length > 0 ? control.archiveNameError : i18n("Name of the new archive, without its extension.")
-        Maui.Controls.status: control.archiveNameError.length > 0 ? Maui.Controls.Negative : Maui.Controls.Normal
+        flat: true
+        padding: 0
+        label1.text: i18n("Archive name")
+        label2.text: control.archiveNameError.length > 0 ? control.archiveNameError : i18n("Name of the new archive, without its extension.")
+        label2.wrapMode: Text.Wrap
 
-        onTextChanged:
+        Maui.TextField
         {
-            control.checkExistance(text, control.destinationUrl, control.currentExtension)
+            id: _archiveNameField
+            Layout.fillWidth: true
+            Maui.Controls.status: control.archiveNameError.length > 0 ? Maui.Controls.Negative : Maui.Controls.Normal
+
+            onTextChanged:
+            {
+                control.checkExistance(text, control.destinationUrl, control.currentExtension)
+            }
         }
     }
 
-    Maui.TextField
+    Maui.SectionItem
     {
-        id: _locationField
         Layout.fillWidth: true
-        Maui.Controls.title: i18n("Destination")
-        Maui.Controls.subtitle: i18n("Folder where the archive will be created.")
-        inputMethodHints: Qt.ImhUrlCharactersOnly | Qt.ImhNoAutoUppercase
-        text: control.displayPath(control.destinationUrl)
-
-        onTextChanged:
+        Layout.topMargin: Maui.Style.space.medium
+        flat: true
+        padding: 0
+        label1.text: i18n("Destination")
+        label2.text:
         {
-            control.destinationUrl = control.ensureDestinationUrl(text)
-            control.checkExistance(_archiveNameField.text, control.destinationUrl, control.currentExtension)
+            const path = control.displayPath(control.destinationUrl)
+            return _archiveNameField.text.length > 0
+                ? path.replace(/\/$/, "") + "/" + _archiveNameField.text + control.currentExtension
+                : path
+        }
+        label2.wrapMode: Text.Wrap
+
+        template.content: Button
+        {
+            text: i18n("Choose")
+            onClicked: control.pickDestination()
         }
     }
 
-    ComboBox
+    Maui.SectionItem
     {
-        id: _formatBox
         Layout.fillWidth: true
-        enabled: control.hasAvailableAlgorithms
-        model: control.formatLabels
-        currentIndex: control.hasAvailableAlgorithms ? 0 : -1
+        Layout.topMargin: Maui.Style.space.medium
+        flat: true
+        padding: 0
+        label1.text: i18n("Archive format")
+        label2.text: i18n("Choose the archive container")
+        label2.wrapMode: Text.Wrap
 
-        Maui.Controls.title: i18n("Archive format")
-        Maui.Controls.subtitle: i18n("Choose the archive container")
-
-        onActivated:
+        ComboBox
         {
-            _algorithmBox.currentIndex = 0
-            control.resetCompressionLevel()
-            control.resetEncryption()
-            control.checkExistance(_archiveNameField.text, control.destinationUrl, control.currentExtension)
+            id: _formatBox
+            Layout.fillWidth: true
+            enabled: control.hasAvailableAlgorithms
+            model: control.formatLabels
+            currentIndex: control.hasAvailableAlgorithms ? 0 : -1
+
+            onActivated:
+            {
+                _algorithmBox.currentIndex = 0
+                control.resetCompressionLevel()
+                control.resetEncryption()
+                control.checkExistance(_archiveNameField.text, control.destinationUrl, control.currentExtension)
+            }
         }
     }
 
-    ComboBox
+    Maui.SectionItem
     {
-        id: _algorithmBox
         Layout.fillWidth: true
-        enabled: control.algorithmOptions.length > 0
-        model: control.algorithmLabels
-        currentIndex: control.algorithmOptions.length > 0 ? 0 : -1
+        flat: true
+        padding: 0
+        label1.text: i18n("Compression algorithm")
+        label2.text: i18n("Choose how to compress the archive contents.")
+        label2.wrapMode: Text.Wrap
 
-        Maui.Controls.title: i18n("Compression algorithm")
-        Maui.Controls.subtitle: i18n("Available options depend on the compression tools found in PATH")
-
-        onActivated:
+        ComboBox
         {
-            control.resetCompressionLevel()
-            control.resetEncryption()
-            control.checkExistance(_archiveNameField.text, control.destinationUrl, control.currentExtension)
+            id: _algorithmBox
+            Layout.fillWidth: true
+            enabled: control.algorithmOptions.length > 0
+            model: control.algorithmLabels
+            currentIndex: control.algorithmOptions.length > 0 ? 0 : -1
+
+            onActivated:
+            {
+                control.resetCompressionLevel()
+                control.resetEncryption()
+                control.checkExistance(_archiveNameField.text, control.destinationUrl, control.currentExtension)
+            }
         }
     }
 
@@ -191,6 +221,7 @@ Maui.InfoDialog
         leftPadding: 0
         rightPadding: 0
         label2.wrapMode: Text.Wrap
+        Layout.topMargin: Maui.Style.defaultPadding
         visible: control.currentAlgorithm.levelEnabled === true
         enabled: visible
 
@@ -364,6 +395,49 @@ Maui.InfoDialog
         }
     }
 
+    Loader
+    {
+        id: _destinationDialogLoader
+        active: false
+        visible: false
+    }
+
+    Component
+    {
+        id: _destinationDialogComponent
+
+        FM.FileDialog
+        {
+            mode: FM.FileDialog.Open
+            singleSelection: true
+            currentPath: control.destinationUrl.toString().length > 0 ? control.destinationUrl : FM.FM.homePath()
+            browser.settings.onlyDirs: true
+
+            onFinished: (urls) =>
+                        {
+                            if(urls.length > 0)
+                            {
+                                control.destinationUrl = control.ensureDestinationUrl(urls[0])
+                                control.checkExistance(_archiveNameField.text, control.destinationUrl, control.currentExtension)
+                            }
+                        }
+
+            onClosed:
+            {
+                _destinationDialogLoader.active = false
+                _destinationDialogLoader.sourceComponent = undefined
+            }
+        }
+    }
+
+    function pickDestination()
+    {
+        _destinationDialogLoader.active = false
+        _destinationDialogLoader.sourceComponent = _destinationDialogComponent
+        _destinationDialogLoader.active = true
+        _destinationDialogLoader.item.open()
+    }
+
     function checkExistance(name, path, extension)
     {
         control.archiveNameError = ""
@@ -396,7 +470,7 @@ Maui.InfoDialog
             return false
         }
 
-        control.alert(i18n("Looks good"), 0)
+        control.alert("", 0)
         return true
     }
 
