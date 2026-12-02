@@ -89,11 +89,21 @@ Maui.InputDialog
         Layout.fillWidth: true
         Maui.Controls.title: i18n("Folder name")
         Maui.Controls.status: text.trim().length === 0 || control.dirExists ? Maui.Controls.Negative : Maui.Controls.Normal
-        Maui.Controls.subtitle: text.trim().length === 0 ? i18n("Folder name can not be empty.")
-            : control.dirExists ? i18n("An extraction folder with the same name already exists.")
-            : i18n("Name of the new folder for the extracted files.")
         placeholderText: i18n("Extraction folder")
         onTextChanged: control.updateExistenceAlert()
+    }
+
+    Label
+    {
+        Layout.fillWidth: true
+        text: _directoryNameField.text.trim().length === 0 ? i18n("Folder name can not be empty.")
+            : control.dirExists ? i18n("An extraction folder with the same name already exists.")
+            : i18n("Name of the new folder for the extracted files.")
+        font.pointSize: Maui.Style.fontSizes.small
+        opacity: 0.6
+        color: _directoryNameField.Maui.Controls.status === Maui.Controls.Negative ? _directoryNameField.Maui.Theme.negativeBackgroundColor : _directoryNameField.Maui.Theme.textColor
+        wrapMode: Text.NoWrap
+        elide: Text.ElideRight
     }
 
     Maui.SectionItem

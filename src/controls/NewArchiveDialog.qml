@@ -115,26 +115,29 @@ Maui.InfoDialog
                                }
     }
 
-    Maui.SectionItem
+    Maui.TextField
+    {
+        id: _archiveNameField
+        Layout.fillWidth: true
+        Maui.Controls.title: i18n("Archive name")
+        Maui.Controls.status: text.length === 0 || control.archiveNameError.length > 0 ? Maui.Controls.Negative : Maui.Controls.Normal
+
+        onTextChanged:
+        {
+            control.checkExistance(text, control.destinationUrl, control.currentExtension)
+        }
+    }
+
+    Label
     {
         Layout.fillWidth: true
-        flat: true
-        padding: 0
-        label1.text: i18n("Archive name")
-        label2.text: control.archiveNameError.length > 0 ? control.archiveNameError : i18n("Name of the new archive, without its extension.")
-        label2.wrapMode: Text.Wrap
-
-        Maui.TextField
-        {
-            id: _archiveNameField
-            Layout.fillWidth: true
-            Maui.Controls.status: control.archiveNameError.length > 0 ? Maui.Controls.Negative : Maui.Controls.Normal
-
-            onTextChanged:
-            {
-                control.checkExistance(text, control.destinationUrl, control.currentExtension)
-            }
-        }
+        text: _archiveNameField.text.length === 0 ? i18n("Archive name cannot be empty.")
+            : control.archiveNameError.length > 0 ? control.archiveNameError : i18n("Name of the new archive, without its extension.")
+        font.pointSize: Maui.Style.fontSizes.small
+        opacity: 0.6
+        color: _archiveNameField.Maui.Controls.status === Maui.Controls.Negative ? _archiveNameField.Maui.Theme.negativeBackgroundColor : _archiveNameField.Maui.Theme.textColor
+        wrapMode: Text.NoWrap
+        elide: Text.ElideRight
     }
 
     Maui.SectionItem
@@ -325,8 +328,19 @@ Maui.InfoDialog
         enabled: visible
         Maui.Controls.title: i18n("Password")
         Maui.Controls.status: text.length > 0 ? Maui.Controls.Normal : Maui.Controls.Negative
-        Maui.Controls.subtitle: text.length > 0 ? i18n("Protect access to the archive contents.") : i18n("Password cannot be empty.")
         placeholderText: i18n("Enter a password")
+    }
+
+    Label
+    {
+        Layout.fillWidth: true
+        visible: _passwordField.visible
+        text: _passwordField.text.length > 0 ? i18n("Protect access to the archive contents.") : i18n("Password cannot be empty.")
+        font.pointSize: Maui.Style.fontSizes.small
+        opacity: 0.6
+        color: _passwordField.Maui.Controls.status === Maui.Controls.Negative ? _passwordField.Maui.Theme.negativeBackgroundColor : _passwordField.Maui.Theme.textColor
+        wrapMode: Text.NoWrap
+        elide: Text.ElideRight
     }
 
     Maui.TextField
@@ -337,13 +351,24 @@ Maui.InfoDialog
         passwordMaskDelay: 0
         inputMethodHints: Qt.ImhHiddenText | Qt.ImhSensitiveData | Qt.ImhNoPredictiveText | Qt.ImhNoAutoUppercase
         Layout.fillWidth: true
-        Layout.bottomMargin: Maui.Style.space.medium
         visible: _passwordSwitch.checked
         enabled: visible
         Maui.Controls.title: i18n("Confirm password")
         Maui.Controls.status: text !== _passwordField.text ? Maui.Controls.Negative : Maui.Controls.Normal
-        Maui.Controls.subtitle: text !== _passwordField.text ? i18n("Passwords do not match.") : i18n("Enter the same password again.")
         placeholderText: i18n("Enter the password again")
+    }
+
+    Label
+    {
+        Layout.fillWidth: true
+        Layout.bottomMargin: Maui.Style.space.medium
+        visible: _confirmPasswordField.visible
+        text: _confirmPasswordField.text !== _passwordField.text ? i18n("Passwords do not match.") : i18n("Enter the same password again.")
+        font.pointSize: Maui.Style.fontSizes.small
+        opacity: 0.6
+        color: _confirmPasswordField.Maui.Controls.status === Maui.Controls.Negative ? _confirmPasswordField.Maui.Theme.negativeBackgroundColor : _confirmPasswordField.Maui.Theme.textColor
+        wrapMode: Text.NoWrap
+        elide: Text.ElideRight
     }
 
     property Component listDelegate: Maui.ListItemTemplate
