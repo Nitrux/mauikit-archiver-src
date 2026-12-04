@@ -19,6 +19,12 @@ import org.mauikit.filebrowsing as FB
 Maui.InputDialog
 {
     id: control
+    Binding
+    {
+        target: control.footer.contentItem
+        property: "layoutDirection"
+        value: Qt.RightToLeft
+    }
     padding: 0
     spacing: Maui.Style.space.small
     width: parent ? Math.min(implicitWidth, parent.width - leftMargin - rightMargin) : implicitWidth

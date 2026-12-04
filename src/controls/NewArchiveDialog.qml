@@ -10,6 +10,12 @@ import org.mauikit.archiver as Arc
 Maui.InfoDialog
 {
     id: control
+    Binding
+    {
+        target: control.footer.contentItem
+        property: "layoutDirection"
+        value: Qt.RightToLeft
+    }
     padding: 0
     spacing: Maui.Style.space.small
     Binding
