@@ -1,7 +1,8 @@
+#
 msgid ""
 msgstr ""
 "Project-Id-Version: kdeorg\n"
-"Report-Msgid-Bugs-To: https://bugs.kde.org\n"
+"Report-Msgid-Bugs-To: https://github.com/Nitrux/mauikit-archiver-src/issues\n"
 "POT-Creation-Date: 2025-11-17 11:51+0000\n"
 "PO-Revision-Date: 2024-12-28 19:28\n"
 "Last-Translator: \n"
@@ -11,197 +12,596 @@ msgstr ""
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=1; plural=0;\n"
-"X-Crowdin-Project: kdeorg\n"
-"X-Crowdin-Project-ID: 269464\n"
-"X-Crowdin-Language: zh-CN\n"
 "X-Crowdin-File: /kf6-trunk/messages/mauikit-archiver/mauikitarchiver.pot\n"
 "X-Crowdin-File-ID: 57076\n"
+"X-Crowdin-Language: zh-CN\n"
+"X-Crowdin-Project: kdeorg\n"
+"X-Crowdin-Project-ID: 269464\n"
+"X-Generator: TolkTolk\n"
 
-#: src/controls/ArchivePage.qml:30
-#, kde-format
+# Machine translated by TolkTolk.
+# TolkTolk records:
+# [["1ea844ff871ed5d99d4f1fb6021932df4c0eca89bf8e8170f191e020041d5223",
+# "contextual:77ec512f76270550b415f17393d24824ca8daeb44dd6e2ff8b355213e67f8138"]]
+#: src/code/compressedfile.cpp:168
+msgid "7ZIP"
+msgstr "7ZIP"
+
+# Machine translated by TolkTolk.
+# TolkTolk records:
+# [["53abddd731ceaae4353f3dcdd0ea46c7b0fe4290ea55916d8d0c2d7fd2ba3515",
+# "contextual:3c5eb22f5821b7ec5f08b497d94300082a50fd8512af76497c2bb5c853635391"]]
+#: src/controls/NewArchiveDialog.qml:589
+msgid "AES-256 encryption is not available for this archive format."
+msgstr "此归档格式不支持AES-256加密。"
+
+# Machine translated by TolkTolk.
+# TolkTolk records:
+# [["35a6500185904c7eca8440e976df90edd107ce213fd73751147d866e0347a1f1",
+# "contextual:7597a7d0498e22114058d38d248b86fcc0d435b25b9ee3ecf49d8c1400937cde"]]
+#: src/controls/NewArchiveDialog.qml:306
+msgid "AES-256 encryption requires 7-Zip"
+msgstr "使用AES-256加密需要7-Zip软件。"
+
+# Machine translated by TolkTolk.
+# TolkTolk records:
+# [["3e9b010bf3257b1f10f92e5835b10ab2d855d0bcbb33a964cf6ccf6f275551ab",
+# "contextual:55ebab523abaa706ddfed34cfd6fe5e3578b9388177d3d0dda000c72aa391561"]]
+#: src/controls/ArchivePage.qml:268
+msgid "Add here"
+msgstr "在这里添加文件"
+
+# Machine translated by TolkTolk.
+# TolkTolk records:
+# [["4d87d30eea900c3ab03bbfa372c1c4fff01403a645102b02cce29d3a755399b4",
+# "contextual:c777a452d8c06550a91128e802d2f3e730df0773a737ff64d232defe8a5e821b"]]
+#: src/controls/ExtractDialog.qml:106 src/controls/ExtractDialog.qml:282
+#: src/controls/ExtractDialog.qml:301
+msgid "An extraction folder with the same name already exists."
+msgstr "已经存在同名的提取文件夹。"
+
+# Machine translated by TolkTolk.
+# TolkTolk records:
+# [["2c56bf9e93a460a3d2ed8086dd05eb766e7735a60eb10026cc110060ae17be17",
+# "contextual:2e7fb9833f2866ac73e4311aa5221dfaaeef3d56798fad16f5e57d5ba2aed781"]]
+#: src/controls/ArchivePage.qml:43
 msgid "Archive Ready"
-msgstr ""
+msgstr "归档已完成"
 
-#: src/controls/ArchivePage.qml:30
-#, kde-format
-msgid "The new file is now ready."
-msgstr ""
+# Machine translated by TolkTolk.
+# TolkTolk records:
+# [["eeb751367922e13ca826106dcc46b5a812a0589e1c53e0600c0ad8132cdf90b4",
+# "contextual:8d1a20cb91cf14c088fe6062072d9d3bc3f7ad384d7168bb742143203b148749"]]
+#: src/controls/NewArchiveDialog.qml:500
+msgid "Archive already exists. Try with another name."
+msgstr "归档文件已存在，请尝试其他名称。"
 
-#: src/controls/ArchivePage.qml:33 src/controls/ArchivePage.qml:44
-#, kde-format
-msgid "Failed"
-msgstr ""
+# Machine translated by TolkTolk.
+# TolkTolk records:
+# [["93e0bd5d98db7831fc7fcc60c50447c3d032078b7d6f9193a3f12199c3d6788f",
+# "contextual:e0dada40ced5a2b1d5bb073f03d7048214902aa9b8d1ac496da5629e5af3776f"]]
+#: src/controls/NewArchiveDialog.qml:178
+msgid "Archive format"
+msgstr "归档格式。"
 
-#: src/controls/ArchivePage.qml:33
-#, kde-format
-msgid "The archive could not be created."
-msgstr ""
+# Machine translated by TolkTolk.
+# TolkTolk records:
+# [["8c08a333fced1eb37bf4fba10a6c8bd3b770f98f64a8309c2726b5f8c600df6d",
+# "contextual:6abfa3c53f5ea9c66ca71fab038453fe3061409cc37028ef15499fcd84a3bc51"]]
+#: src/controls/NewArchiveDialog.qml:128
+msgid "Archive name"
+msgstr "归档文件名称。"
 
-#: src/controls/ArchivePage.qml:41
-#, kde-format
+# Machine translated by TolkTolk.
+# TolkTolk records:
+# [["853f96ec9b2a4e1b45c3076abd804a8ed8578a42e8632d6d582b24b1605dda08",
+# "contextual:dbe55032efb5d2767073819501c472d790c63b08dd2e28620dd3fd013cff1237"]]
+#: src/controls/NewArchiveDialog.qml:140 src/controls/NewArchiveDialog.qml:491
+msgid "Archive name cannot be empty."
+msgstr "归档文件名称不能为空。"
+
+# Machine translated by TolkTolk.
+# TolkTolk records:
+# [["f4fbfaeebacfc060564aaa545e4872d8ca8db9045248e385b8d4f9a4177cbb86",
+# "contextual:234cd16cfebbde5f8a23f3871ffdf79026a808bcf6bd5debad76141d7ce8fa61"]]
+#: src/controls/ExtractDialog.qml:270 src/controls/NewArchiveDialog.qml:485
+msgid "Base location does not exist. Try a different location."
+msgstr "基础位置不存在，请尝试其他位置。"
+
+# Machine translated by TolkTolk.
+# TolkTolk records:
+# [["a8c81f93f2e0e3b6aa64520bd90c504ef506987b7a411637782e562e755d3cba",
+# "contextual:c3f81509ac3bec9c24b84f610b7c164404f8eeb8141800098037aba7fbf7ee2b"]]
+#: src/controls/ExtractDialog.qml:139
+msgid "Browse"
+msgstr "浏览"
+
+# Machine translated by TolkTolk.
+# TolkTolk records:
+# [["91bfcfff01873067535b71447c986dd9744f06b4e5abfe8086f808718cbd1648",
+# "contextual:668abc8771497d494ab12b49b2f12f82ca7abbcd487ff7b47ee048ef6778bd7e"]]
+#: src/code/compressedfile.cpp:153
+msgid "Bzip2"
+msgstr "Bzip2"
+
+# Machine translated by TolkTolk.
+# TolkTolk records:
+# [["c11330b85234f9c0ad4090462673fec35602b2917cdcfcb192cba692c5fe8d64",
+# "contextual:49c3bf4a5537724088835c35ab72747f685098cee4ec72e2927529aa7ca9a2ad"]]
+#: src/controls/NewArchiveDialog.qml:167
+msgid "Choose"
+msgstr "选择"
+
+# Machine translated by TolkTolk.
+# TolkTolk records:
+# [["07b93152c9a18aa5e42cd2c9a328e58da84acd938248923c3020fc17a9a0e7bb",
+# "contextual:c5791764936308cbda9fb6051e09700aeb39d90c8ce9497e55af3aa578102a66"]]
+#: src/controls/NewArchiveDialog.qml:244
+msgid "Choose how aggressively the archive should be compressed"
+msgstr "选择归档文件的压缩级别"
+
+# Machine translated by TolkTolk.
+# TolkTolk records:
+# [["6c7e773516714adef2b6a4f78e4528d4bc23125ddade50a168fc1963be3ff73e",
+# "contextual:3ab18e91764aef766d231856d895fc6c26bd37ead3a13516b75089405276eb65"]]
+#: src/controls/NewArchiveDialog.qml:206
+msgid "Choose how to compress the archive contents."
+msgstr "选择如何压缩档案内容。"
+
+# Machine translated by TolkTolk.
+# TolkTolk records:
+# [["1efb3df116ec3edb75a5b2ff7480a53dca95b0a93e87366e9778e4f63b1b61a9",
+# "contextual:1c63d681723eb872d497dffd0cea2e4bdfd66a7ddbd756eddfb2b03572839b8f"]]
+#: src/controls/NewArchiveDialog.qml:179
+msgid "Choose the archive container"
+msgstr "选择档案容器。"
+
+# Machine translated by TolkTolk.
+# TolkTolk records:
+# [["409637514ab64029850d96bbcd00f0792e0e52b8b823ed87f68102fa1f54e143",
+# "contextual:1f00925caf66912aba3ba24f1048fd8b2e715599427f8da7b46b91db756cdacd"]]
+#: src/controls/ExtractDialog.qml:122
+msgid "Choose the folder that will contain the extraction folder."
+msgstr "选择用于存放提取文件夹的目录。"
+
+# Machine translated by TolkTolk.
+# TolkTolk records:
+# [["a22879cda61a8da0219c5e2bd8c00cecb91950bc16d9739009e01e1e10c6edad",
+# "contextual:05fc8559a8cbb45d53c77ebe3428a2a09d4046120b43b0ef4772973fe38404cf"]]
+#: src/controls/ArchivePage.qml:176 src/controls/NewArchiveDialog.qml:76
+msgid "Compress"
+msgstr "压缩"
+
+# Machine translated by TolkTolk.
+# TolkTolk records:
+# [["0edf327911ec8519e64030d5b5b930460b8f973e21247db94d30dba2b82f20f8",
+# "contextual:e9402e54ff02d5c54cbe60b93d9eca5ce7b0fe9fcaaaa80ad9197cd1b1ad0d2d"]]
+#: src/controls/NewArchiveDialog.qml:205
+msgid "Compression algorithm"
+msgstr "压缩算法。"
+
+# Machine translated by TolkTolk.
+# TolkTolk records:
+# [["44cd6ab292ec73c3223df2a35ab6e59c75db28b576539e270a9be1cd7c46a1bf",
+# "contextual:fe718e20ec9bb4e36bdd2e5f6d07638a203eb4758f84685f8e38b90370edd7b6"]]
+#: src/controls/NewArchiveDialog.qml:243
+msgid "Compression level"
+msgstr "压缩级别。"
+
+# Machine translated by TolkTolk.
+# TolkTolk records:
+# [["0781d005b1253edf9d4ab2cc30ef9cb5b05f79177f45e3cfa105e6f3c4a9ed2e",
+# "contextual:e7ef01f52f368cf0603fb5d432862f216719d222e37c41ac57a3b75c0ea591df"]]
+#: src/controls/NewArchiveDialog.qml:362
+msgid "Confirm password"
+msgstr "确认密码。"
+
+# Machine translated by TolkTolk.
+# TolkTolk records:
+# [["cde2cd071d25bbab4fab3c1956d3034b08c979a25c65bef0c816999e355f6561",
+# "contextual:bb439f1c00c637ce5789651b6044ba6fe772ba6c5d1b56e22f3620edc21f4af9"]]
+#: src/controls/NewArchiveDialog.qml:84
+msgid "Create"
+msgstr "创建"
+
+# Machine translated by TolkTolk.
+# TolkTolk records:
+# [["0c85846a6add2a5edde4bf301aa43c4f5df02622590d8bf0a414920c51aed1c6",
+# "contextual:612c1ff4e8d5dca11cdfc7d380389d71353e418b83614dbbe4b09dfaf4caac17"]]
+#: src/controls/ArchivePage.qml:142
+msgid "Date"
+msgstr "按日期排序"
+
+# Machine translated by TolkTolk.
+# TolkTolk records:
+# [["ea24153b85b9d98c113e045b078aba8fb19f01808f92d4edc667154bf561d923",
+# "contextual:9782fc9ce3d8980fca6f74addfab37fe5534c0d7dc9dd64a491a484625de9450"]]
+#: src/code/compressedfile.cpp:104
+msgid "Deflate"
+msgstr "Deflate"
+
+# Machine translated by TolkTolk.
+# TolkTolk records:
+# [["2f9daa828907b93ff8a00d41a16828e0c6388bf3a95dadf816c8ee9c3bdac37d",
+# "contextual:c32fd141b3268ba3b54862de820e65592ac133690cf584be818b19e5c5c20233"]]
+#: src/controls/ArchivePage.qml:246
+msgid "Delete"
+msgstr "删除"
+
+# Machine translated by TolkTolk.
+# TolkTolk records:
+# [["26fa005acb80fc0476dd3da211ecb00c5f81c3eaa276afcd402d5eb24ef49745",
+# "contextual:cb9650fe8b17155fac278ce488350c145049ea334761e1b20120f79aa8b0d3aa"]]
+#: src/controls/ExtractDialog.qml:121 src/controls/NewArchiveDialog.qml:155
+msgid "Destination"
+msgstr "目标目录"
+
+# Machine translated by TolkTolk.
+# TolkTolk records:
+# [["72715595896962b31f4a7a05174dff1ea8fdc56f7b81f13f0c4ac1f82390a06b",
+# "contextual:f74cb40ac6941c40a0e70ad8a26bd91f7102a6f82a7c1749c7af9585aa897d9b"]]
+#: src/controls/ArchivePage.qml:269
+msgid "Drop files in here to add them to the archive."
+msgstr "将文件拖放到此处以添加到归档中"
+
+# Machine translated by TolkTolk.
+# TolkTolk records:
+# [["ceca783933b5e2ae28946571153c0a0428555579b38c5b66543608db8645ed6e",
+# "contextual:b32df97208b8e1e1439bc2b84a3df8bf017af4ea84b4e31d42fabbc26c73bcab"]]
+#: src/controls/ArchivePage.qml:177
+msgid "Drop files in here to compress them."
+msgstr "将文件拖放到此处以压缩它们"
+
+# Machine translated by TolkTolk.
+# TolkTolk records:
+# [["e43c87c1869967a3d51e25a8cbf08ba5c2bf2fa40892c942d33af5fef004e955",
+# "contextual:78dc161829e5cbb11af5477fcf4d67680fbd920f60d8984a001685d27655fe52"]]
+#: src/controls/NewArchiveDialog.qml:303
+msgid "Encrypt the archive with AES-256"
+msgstr "使用AES-256加密档案"
+
+# Machine translated by TolkTolk.
+# TolkTolk records:
+# [["7673702e6ff6214482b03571eff30ec645228134c453b9c9b41e2739d6bac8a0",
+# "contextual:5687049dd6e3abbf6bc6671a300202333c77c9d5338d557fe3c1beb52fb32651"]]
+#: src/controls/NewArchiveDialog.qml:337
+msgid "Enter a password"
+msgstr "输入密码"
+
+# Machine translated by TolkTolk.
+# TolkTolk records:
+# [["61dd49be866107144d515be25d2a8e156b8b8ca75a76a7a838590ff7df549776",
+# "contextual:de013707bdb17a0478681451f7961cffcb7e8a61f2196eb87b895c21f20f7851"]]
+#: src/controls/NewArchiveDialog.qml:364
+msgid "Enter the password again"
+msgstr "重新输入密码"
+
+# Machine translated by TolkTolk.
+# TolkTolk records:
+# [["b676cbc680e3161e33b62f93da175996c55153bac4a7685bac8448cb82b6c8c2",
+# "contextual:7ce876882dcc89542956f8f9f7ae9499ed6b637f891860a0d996dbf90daccd88"]]
+#: src/controls/NewArchiveDialog.qml:372
+msgid "Enter the same password again."
+msgstr "再次输入相同的密码"
+
+# Machine translated by TolkTolk.
+# TolkTolk records:
+# [["7f4ee6d02a5e3badedd2961eff968b2b7dcd4dc410ab11ae9aeef41f1d6f9b3b",
+# "contextual:b4f49df57c452cacdc272c5dfb26cea17186fd46d39de58ce2994211dd8cea24"]]
+#: src/controls/ArchivePage.qml:93 src/controls/ExtractDialog.qml:60
+#: src/controls/ExtractDialog.qml:64
+msgid "Extract"
+msgstr "提取"
+
+# Machine translated by TolkTolk.
+# TolkTolk records:
+# [["89adf4aa9cf60517d05aa97c26e503cf4d5a55bd6007256d580eb49b5b76533e",
+# "contextual:e9ff95d479030b3fa549369c6a58530dd2d3f5f675371254a7e1fc04bf542b1b"]]
+#: src/controls/ExtractDialog.qml:69
+msgid "Extract this archive into a new folder."
+msgstr "将此压缩文件解压到新文件夹中。"
+
+# Machine translated by TolkTolk.
+# TolkTolk records:
+# [["2e65779a305f2744385b999c4366a5f8ea8bad78843de55179a53d9e9ecdd534",
+# "contextual:023f802414f60c8cfcea5e3893c481efa22e4e1643097470c732decc55d44d2f"]]
+#: src/controls/ArchivePage.qml:98
+msgid "Extract to..."
+msgstr "提取到..."
+
+# Machine translated by TolkTolk.
+# TolkTolk records:
+# [["f7316fee8eb6ac74f358529519f72fce81dd6bf219c5d4db51be8bffc1df73f0",
+# "contextual:1edce43ace552fc071bb6fba86e8f53113838b4551ac395bae5636fd7ca472f3"]]
+#: src/controls/ArchivePage.qml:54
 msgid "Extraction Ready"
-msgstr ""
+msgstr "提取准备就绪"
 
-#: src/controls/ArchivePage.qml:41
-#, kde-format
-msgid "The archive contents have been extracted."
-msgstr ""
+# Machine translated by TolkTolk.
+# TolkTolk records:
+# [["df51652a1b23db6949e62d00df074a464c407f793bc5fde19141f4e0eab7b2c2",
+# "contextual:b6b0d8f34ba19ddc59d6a80fd05a5e089179ab7cb6516c37fedb1b4d9e3677a9"]]
+#: src/controls/ExtractDialog.qml:98
+msgid "Extraction folder"
+msgstr "提取文件夹"
 
-#: src/controls/ArchivePage.qml:44
-#, kde-format
-msgid "The extraction has failed."
-msgstr ""
+# Machine translated by TolkTolk.
+# TolkTolk records:
+# [["a1d66d5b150e9735784e7babfdded31e5c6049328def8bd0c04c3d5cce4a9162",
+# "contextual:bfdc770cb321ba46c44e1d2d96e4a0ea4808487755dbbf26a4144d140c5db127"]]
+#: src/controls/ArchivePage.qml:46 src/controls/ArchivePage.qml:57
+msgid "Failed"
+msgstr "提取失败"
 
-#: src/controls/ArchivePage.qml:56
-#, kde-format
+# Machine translated by TolkTolk.
+# TolkTolk records:
+# [["1d8961c7743abd017d33987e9395dc2fbd22f952c7641957f75d8871a3a27994",
+# "contextual:3de3fa11d4a0db009a679cd07d82544858f097d0de96b550255c89b7f40818c8"]]
+#: src/controls/NewArchiveDialog.qml:118
+msgid "Failed to compress"
+msgstr "压缩失败"
+
+# Machine translated by TolkTolk.
+# TolkTolk records:
+# [["db945cfe9f9f8ffeaa77a3d34d81a7deae3dfc94e96d5f618093bdeba5b4db62",
+# "contextual:58c534dcaef23a01f2a78ebdc922cc24a2c6862631cfc5a4ceecaee9a3e02fca"]]
+#: src/controls/NewArchiveDialog.qml:252
+msgid "Fast"
+msgstr "快速"
+
+# Machine translated by TolkTolk.
+# TolkTolk records:
+# [["e31f83068fae91e4c2a500243d21e92e10c6c18c1999b48875d2f39a9a1c2a4b",
+# "contextual:3de3fa11d4a0db009a679cd07d82544858f097d0de96b550255c89b7f40818c8"]]
+#: src/controls/NewArchiveDialog.qml:118
+msgid "File compressed successfully"
+msgstr "文件压缩成功"
+
+# Machine translated by TolkTolk.
+# TolkTolk records:
+# [["bacf701908d8cf45e7bceedb95480c0541575cbd8a58eb75824e8a84ca09b062",
+# "contextual:ea0e1094e0704341eb022f6962580c29034a06594deca8b87cb19d0be156f0c9"]]
+#: src/controls/ExtractDialog.qml:96
+msgid "Folder name"
+msgstr "文件夹名称"
+
+# Machine translated by TolkTolk.
+# TolkTolk records:
+# [["b0223fa30fcfa2751cf3f5443a16f7fd8d7f11813e98d90eca0231bfbdc1b605",
+# "contextual:3a7fb223dfeb1bc52bc39caef50c769cdb7bd67f7cb69e4bf64573de8de6819a"]]
+#: src/controls/ExtractDialog.qml:105 src/controls/ExtractDialog.qml:276
+msgid "Folder name can not be empty."
+msgstr "文件夹名称不能为空。"
+
+# Machine translated by TolkTolk.
+# TolkTolk records:
+# [["5eb190ffd78e0e3c89682378b45a9b879102720a19a965f65dc7aef49d34f843",
+# "contextual:899c3dbbd1b4160f4b5ea054880cbefdb6b687930a6ecfa7c6cd97a968ad5b45"]]
+#: src/code/compressedfile.cpp:149
+msgid "Gzip"
+msgstr "Gzip"
+
+# Machine translated by TolkTolk.
+# TolkTolk records:
+# [["d2b6479ca67bd3611e492480d3b8bb84965c5e9e03cda2dad557988152c7a5de",
+# "contextual:fa9a0d656d415a8f866aaee8d3b56a9ab6bea0d9c6bff490232dacdc6b15170d"]]
+#: src/code/compressedfile.cpp:169
+msgid "LZMA2"
+msgstr "LZMA2"
+
+# Machine translated by TolkTolk.
+# TolkTolk records:
+# [["1e7a2282076889b8d3162bf8d8d41c7ae7b36431e56e2362b799ad0b87004f96",
+# "contextual:50f6e3020485b72b1f0d2573804a2d55c2570195556a236ddbcd0dc561e97e36"]]
+#: src/controls/NewArchiveDialog.qml:279
+msgid "Maximum"
+msgstr "最大值"
+
+# Machine translated by TolkTolk.
+# TolkTolk records:
+# [["d44e9b3d3b31d37b4f0cd94f7861383519f9ec0cf59b953596627a3e7706bfbc",
+# "contextual:ce0063de327c78b94772107df812f2e158b0eddfc65e72417d0e817008845e8b"]]
+#: src/controls/ArchivePage.qml:133
+msgid "Name"
+msgstr "名称"
+
+# Machine translated by TolkTolk.
+# TolkTolk records:
+# [["6a7c52e42a5d1bb75473508f36a82a51f879cc7ab1a59d20d3a63c6ce22208d3",
+# "contextual:4d9c9157532a4367c7b7d09966b80f62edc3416866a0afbf26e259ccd003df6d"]]
+#: src/controls/NewArchiveDialog.qml:141
+msgid "Name of the new archive, without its extension."
+msgstr "新档案的名称，不包含扩展名"
+
+# Machine translated by TolkTolk.
+# TolkTolk records:
+# [["6a1e6033a9b5d911f82cdea1a624f4482f354e57c3c48b4dd6c60834c06310f3",
+# "contextual:f753dc7465a617e75468e8e3642a4745ae30802c8a61016809bf1559187c9932"]]
+#: src/controls/ExtractDialog.qml:107
+msgid "Name of the new folder for the extracted files."
+msgstr "用于存放提取文件的新文件夹名称。"
+
+# Machine translated by TolkTolk.
+# TolkTolk records:
+# [["777aff4572fe67ac90050b8aea4d770a315ffb9d8aac796788de271eef0f433c",
+# "contextual:3a3d2de821efa9a03e143cb04b1096d5db31bf029f108300017514317087b865"]]
+#: src/controls/NewArchiveDialog.qml:580
+msgid "No compression algorithm is available for this archive format."
+msgstr "此档案格式没有可用的压缩算法"
+
+# Machine translated by TolkTolk.
+# TolkTolk records:
+# [["1d34100c24ef9cf780c6223961d45de61b62bc1f9ee7e41ee4eb3ee1ced96481",
+# "contextual:851d64e758956c34f77f7738d21b919c2199bf0d0544491181cf2198b4fb2568"]]
+#: src/controls/NewArchiveDialog.qml:40 src/controls/NewArchiveDialog.qml:477
+msgid "No supported compression tools were found in PATH."
+msgstr "在PATH中未找到支持的压缩工具。"
+
+# Machine translated by TolkTolk.
+# TolkTolk records:
+# [["fac2a67ad87807c4112af2b9201ef929d8c1c80214a6ad5198423398369371a4",
+# "contextual:a12ec9431ab782f436564110b99544648fffdcb316b38fa84eb17beb4361ba36"]]
+#: src/controls/NewArchiveDialog.qml:103
+msgid "OK"
+msgstr "确定"
+
+# Machine translated by TolkTolk.
+# TolkTolk records:
+# [["c771248e511fbf9328abdf31f3f2472d14940144c3ef819c3ec3bd8c2631738e",
+# "contextual:5b8e1a9e211fb99706ded2b65026a751044118ca9761650d6624cb0710ceedad"]]
+#: src/controls/ArchivePage.qml:233
+msgid "Open"
+msgstr "打开"
+
+# Machine translated by TolkTolk.
+# TolkTolk records:
+# [["a10b7109136d8bcaa4b6b97c43c854e195fcc4165a8d647e791896bccd7eea0e",
+# "contextual:0d317b21cfb22e74a238c178a8a9d0fc445d9f99c04285582e67b10eaacc300a"]]
+#: src/controls/ArchivePage.qml:239
+msgid "Open with"
+msgstr "用...打开"
+
+# Machine translated by TolkTolk.
+# TolkTolk records:
+# [["a621ab606db2a11f63edc576a729843b8269250dc324206871d90635ac5e531c",
+# "contextual:ae4650bae108da6c51a13706f41412e0c91ba4d82a3a60a3db82d577d3038727"]]
+#: src/controls/NewArchiveDialog.qml:335
+msgid "Password"
+msgstr "密码"
+
+# Machine translated by TolkTolk.
+# TolkTolk records:
+# [["5f3e87cfe02c925db54d4aa7754a4e397fa04761ea1c9d6c49e54ea003fb7dcb",
+# "contextual:af56c0ddd2432715e8e27059caa7257d64da386d6053237ad631f567434f789f"]]
+#: src/controls/NewArchiveDialog.qml:344 src/controls/NewArchiveDialog.qml:595
+msgid "Password cannot be empty."
+msgstr "密码不能为空。"
+
+# Machine translated by TolkTolk.
+# TolkTolk records:
+# [["cf8f66ac7f65a224786dc9468b1be97aa06af74aa9273cd5ec9c0bc49b0ce144",
+# "contextual:668efebd7a5f1dd5cb0d5a63a9b89b2ceba7f7852da38c91429aa18bb00e1f56"]]
+#: src/controls/NewArchiveDialog.qml:301
+msgid "Password protection"
+msgstr "密码保护"
+
+# Machine translated by TolkTolk.
+# TolkTolk records:
+# [["5f89d97729bcf81722063daa2df261e906062832a6912b6fa74adfebbf597710",
+# "contextual:8272cc9a47c735a15b338d096f9a1d07143a570950ec6e220bcf4cff2dab96db"]]
+#: src/controls/NewArchiveDialog.qml:372 src/controls/NewArchiveDialog.qml:601
+msgid "Passwords do not match."
+msgstr "密码不匹配。"
+
+# Machine translated by TolkTolk.
+# TolkTolk records:
+# [["13d61fea9f1749051d111b55aec36b315ea6729576e78b3cb29c5e17d7da2d2f",
+# "contextual:5eb6537ed1c65432e4d7e936dc18625ce708a568573e3f8b35c690097a5aeef3"]]
+#: src/controls/ArchivePage.qml:226
+msgid "Preview"
+msgstr "预览"
+
+# Machine translated by TolkTolk.
+# TolkTolk records:
+# [["1a0eacad91135276c4a7b304a42fd8494699a7bbd2b71c0dded1d5b6fcf91576",
+# "contextual:211a9607ea1e1f5675214886ddec8298e4e1a75b1e6d0d618776ab3587d207f9"]]
+#: src/controls/NewArchiveDialog.qml:344
+msgid "Protect access to the archive contents."
+msgstr "保护对档案内容的访问。"
+
+# Machine translated by TolkTolk.
+# TolkTolk records:
+# [["44ce7ae909bbb28bbbe3cbbba8d617b71217869d62741b4c104dc123a6ef603d",
+# "contextual:d194b2c7ddfcfe71637b59a7127766d6b5d574efbd3d8d96f0882733a7749e9c"]]
+#: src/controls/ArchivePage.qml:69
 msgid "Search"
 msgid_plural "Search %1 files"
-msgstr[0] ""
+msgstr[0] "搜索"
 
-#: src/controls/ArchivePage.qml:80 src/controls/ExtractDialog.qml:21
-#, kde-format
-msgid "Extract"
-msgstr ""
-
-#: src/controls/ArchivePage.qml:85
-#, kde-format
-msgid "Extract to..."
-msgstr ""
-
-#: src/controls/ArchivePage.qml:120
-#, kde-format
-msgid "Name"
-msgstr ""
-
-#: src/controls/ArchivePage.qml:129
-#, kde-format
-msgid "Date"
-msgstr ""
-
-#: src/controls/ArchivePage.qml:138
-#, kde-format
+# Machine translated by TolkTolk.
+# TolkTolk records:
+# [["50db7447b966f5ef60a1d5fd1ad9f605ed40138f068015543745c9a227207f6b",
+# "contextual:1bd3cf66fd38e3b41b98213a58247c42eb735215503257da9def71c6219a289d"]]
+#: src/controls/ArchivePage.qml:151
 msgid "Size"
-msgstr ""
+msgstr "大小"
 
-#: src/controls/ArchivePage.qml:163
-#, kde-format
-msgid "Compress"
-msgstr ""
+# Machine translated by TolkTolk.
+# TolkTolk records:
+# [["16a6862e095aa78fc80bb598b644371963b802a9f83ff254628379237e072466",
+# "contextual:6a640357c79abcfd326c065fe72b0a183b995a2bae29361d0c983ab134a6cc20"]]
+#: src/code/compressedfile.cpp:131
+msgid "TAR"
+msgstr "TAR"
 
-#: src/controls/ArchivePage.qml:164
-#, kde-format
-msgid "Drop files in here to compress them."
-msgstr ""
+# Machine translated by TolkTolk.
+# TolkTolk records:
+# [["122516ed1b32bf7487ef499253a918992626cd8be098e44ec3037e87fd768c70",
+# "contextual:af34debfb9991c1d102151c78527044db7dbe93ccfe24a4589844ace512958b4"]]
+#: src/controls/NewArchiveDialog.qml:305
+msgid "TAR does not provide an encryption layer"
+msgstr "TAR不提供加密层"
 
-#: src/controls/ArchivePage.qml:213
-#, kde-format
-msgid "Preview"
-msgstr ""
+# Machine translated by TolkTolk.
+# TolkTolk records:
+# [["ff0fdfee20b4be9c0228b00308c80ebea42ed3e3c51cd58f3ec81d30aa962464",
+# "contextual:1edce43ace552fc071bb6fba86e8f53113838b4551ac395bae5636fd7ca472f3"]]
+#: src/controls/ArchivePage.qml:54
+msgid "The archive contents have been extracted."
+msgstr "压缩文件内容已提取。"
 
-#: src/controls/ArchivePage.qml:220 src/controls/NewArchiveDialog.qml:76
-#, kde-format
-msgid "Open"
-msgstr ""
+# Machine translated by TolkTolk.
+# TolkTolk records:
+# [["4b136d75e097a2240cd6523e9847046a313069e97a62a93d3c0dd82a3a7bddab",
+# "contextual:66a96172415bcca2e8a3016f98c42514039c515109c3c17455f436faafa8ebcb"]]
+#: src/controls/ArchivePage.qml:46
+msgid "The archive could not be created."
+msgstr "无法创建压缩文件。"
 
-#: src/controls/ArchivePage.qml:226
-#, fuzzy, kde-format
-msgid "Open with"
-msgstr "打开方式"
+# Machine translated by TolkTolk.
+# TolkTolk records:
+# [["c1220abebc4555d3627194bb8dd417e2c89defc45019955827807da778a39a97",
+# "contextual:bfdc770cb321ba46c44e1d2d96e4a0ea4808487755dbbf26a4144d140c5db127"]]
+#: src/controls/ArchivePage.qml:57
+msgid "The extraction has failed."
+msgstr "提取失败。"
 
-#: src/controls/ArchivePage.qml:233
-#, kde-format
-msgid "Delete"
-msgstr ""
+# Machine translated by TolkTolk.
+# TolkTolk records:
+# [["c60a7460bd3da9131bc0c8cfffbd1b360e1ce52b937f978b3d26d778908928e8",
+# "contextual:2e7fb9833f2866ac73e4311aa5221dfaaeef3d56798fad16f5e57d5ba2aed781"]]
+#: src/controls/ArchivePage.qml:43
+msgid "The new file is now ready."
+msgstr "新文件现已准备就绪。"
 
-#: src/controls/ArchivePage.qml:255
-#, kde-format
-msgid "Add here"
-msgstr ""
+# Machine translated by TolkTolk.
+# TolkTolk records:
+# [["6a79243a41c5d8b5b080d22eabd24b1850165b24bc8e879a25d8783ba1c2397e",
+# "contextual:34181a0100b7f1eccf7552cd71db05c365a887d5a03573a2e96ed500979bca1e"]]
+#: src/code/compressedfile.cpp:145
+msgid "Uncompressed"
+msgstr "Uncompressed"
 
-#: src/controls/ArchivePage.qml:256
-#, kde-format
-msgid "Drop files in here to add them to the archive."
-msgstr ""
+# Machine translated by TolkTolk.
+# TolkTolk records:
+# [["3c01374a220b981869ea90ab572b216bf929c389d5dd93b64882bfb4e42ec552",
+# "contextual:d91d55238f1896c11f6d0569fafe76d885856c11ce4364c9fee580cac01bd846"]]
+#: src/code/compressedfile.cpp:157
+msgid "XZ"
+msgstr "XZ"
 
-#: src/controls/ExtractDialog.qml:22
-#, kde-format
-msgid "Extract the contents of the compressed file"
-msgstr ""
+# Machine translated by TolkTolk.
+# TolkTolk records:
+# [["eaca4b30692888d0183a2b77143637676909413108ce72808d7bf7438679536a",
+# "contextual:ba15e9427baac710383f7560789bdf196a00f08a644db1ebfca33d5f0731e1a1"]]
+#: src/code/compressedfile.cpp:103
+msgid "ZIP"
+msgstr "ZIP"
 
-#: src/controls/ExtractDialog.qml:81
-#, kde-format
-msgid "A directory with the same name already exists!"
-msgstr ""
-
-#: src/controls/ExtractDialog.qml:84
-#, kde-format
-msgid "The name looks good"
-msgstr ""
-
-#: src/controls/NewArchiveDialog.qml:38
-#, kde-format
-msgid "Compress %1 file into a new archive"
-msgid_plural "Compress %1 files into a new archive"
-msgstr[0] ""
-
-#: src/controls/NewArchiveDialog.qml:43
-#, kde-format
-msgid "Cancel"
-msgstr ""
-
-#: src/controls/NewArchiveDialog.qml:53
-#, kde-format
-msgid "Create"
-msgstr ""
-
-#: src/controls/NewArchiveDialog.qml:61
-#, kde-format
-msgid ""
-"Some error occured. Maybe current user does not have permission for writing "
-"in this directory."
-msgstr ""
-
-#: src/controls/NewArchiveDialog.qml:96
-#, kde-format
-msgid "File compressed successfully"
-msgstr ""
-
-#: src/controls/NewArchiveDialog.qml:96
-#, kde-format
-msgid "Failed to compress"
-msgstr ""
-
-#: src/controls/NewArchiveDialog.qml:106
-#, kde-format
-msgid "Archive name"
-msgstr ""
-
-#: src/controls/NewArchiveDialog.qml:118
-#, kde-format
-msgid "Destination"
-msgstr ""
-
-#: src/controls/NewArchiveDialog.qml:119
-#, kde-format
-msgid "The final location of the new archive"
-msgstr ""
-
-#: src/controls/NewArchiveDialog.qml:164
-#, kde-format
-msgid "Base location does not exists. Try with a different location."
-msgstr ""
-
-#: src/controls/NewArchiveDialog.qml:170
-#, kde-format
-msgid "File name can not be empty."
-msgstr ""
-
-#: src/controls/NewArchiveDialog.qml:179
-#, kde-format
-msgid "File already exists. Try with another name."
-msgstr ""
-
-#: src/controls/NewArchiveDialog.qml:183
-#, kde-format
-msgid "Looks good"
-msgstr ""
+# Machine translated by TolkTolk.
+# TolkTolk records:
+# [["57925ab234052444507b69a05659c122e2096dc2a8dcd2adde3904d4af324f44",
+# "contextual:d0d2bf5cd40e306b7171beb4dbc9fe30f62ee38cf525bd558503242600329eab"]]
+#: src/code/compressedfile.cpp:161
+msgid "Zstandard"
+msgstr "Zstandard"

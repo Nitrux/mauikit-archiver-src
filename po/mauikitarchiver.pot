@@ -1,0 +1,314 @@
+# SOME DESCRIPTIVE TITLE.
+# Copyright (C) YEAR THE PACKAGE'S COPYRIGHT HOLDER
+# This file is distributed under the same license as the mauikit-archiver-src package.
+# FIRST AUTHOR <EMAIL@ADDRESS>, YEAR.
+#
+#, fuzzy
+msgid ""
+msgstr ""
+"Project-Id-Version: mauikit-archiver-src\n"
+"Report-Msgid-Bugs-To: https://github.com/Nitrux/mauikit-archiver-src/issues\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language-Team: LANGUAGE <LL@li.org>\n"
+"Language: \n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=CHARSET\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=INTEGER; plural=EXPRESSION;\n"
+
+#: src/code/compressedfile.cpp:168
+msgid "7ZIP"
+msgstr ""
+
+#: src/controls/NewArchiveDialog.qml:589
+msgid "AES-256 encryption is not available for this archive format."
+msgstr ""
+
+#: src/controls/NewArchiveDialog.qml:306
+msgid "AES-256 encryption requires 7-Zip"
+msgstr ""
+
+#: src/controls/ArchivePage.qml:268
+msgid "Add here"
+msgstr ""
+
+#: src/controls/ExtractDialog.qml:106 src/controls/ExtractDialog.qml:282
+#: src/controls/ExtractDialog.qml:301
+msgid "An extraction folder with the same name already exists."
+msgstr ""
+
+#: src/controls/ArchivePage.qml:43
+msgid "Archive Ready"
+msgstr ""
+
+#: src/controls/NewArchiveDialog.qml:500
+msgid "Archive already exists. Try with another name."
+msgstr ""
+
+#: src/controls/NewArchiveDialog.qml:178
+msgid "Archive format"
+msgstr ""
+
+#: src/controls/NewArchiveDialog.qml:128
+msgid "Archive name"
+msgstr ""
+
+#: src/controls/NewArchiveDialog.qml:140 src/controls/NewArchiveDialog.qml:491
+msgid "Archive name cannot be empty."
+msgstr ""
+
+#: src/controls/ExtractDialog.qml:270 src/controls/NewArchiveDialog.qml:485
+msgid "Base location does not exist. Try a different location."
+msgstr ""
+
+#: src/controls/ExtractDialog.qml:139
+msgid "Browse"
+msgstr ""
+
+#: src/code/compressedfile.cpp:153
+msgid "Bzip2"
+msgstr ""
+
+#: src/controls/NewArchiveDialog.qml:167
+msgid "Choose"
+msgstr ""
+
+#: src/controls/NewArchiveDialog.qml:244
+msgid "Choose how aggressively the archive should be compressed"
+msgstr ""
+
+#: src/controls/NewArchiveDialog.qml:206
+msgid "Choose how to compress the archive contents."
+msgstr ""
+
+#: src/controls/NewArchiveDialog.qml:179
+msgid "Choose the archive container"
+msgstr ""
+
+#: src/controls/ExtractDialog.qml:122
+msgid "Choose the folder that will contain the extraction folder."
+msgstr ""
+
+#: src/controls/ArchivePage.qml:176 src/controls/NewArchiveDialog.qml:76
+msgid "Compress"
+msgstr ""
+
+#: src/controls/NewArchiveDialog.qml:205
+msgid "Compression algorithm"
+msgstr ""
+
+#: src/controls/NewArchiveDialog.qml:243
+msgid "Compression level"
+msgstr ""
+
+#: src/controls/NewArchiveDialog.qml:362
+msgid "Confirm password"
+msgstr ""
+
+#: src/controls/NewArchiveDialog.qml:84
+msgid "Create"
+msgstr ""
+
+#: src/controls/ArchivePage.qml:142
+msgid "Date"
+msgstr ""
+
+#: src/code/compressedfile.cpp:104
+msgid "Deflate"
+msgstr ""
+
+#: src/controls/ArchivePage.qml:246
+msgid "Delete"
+msgstr ""
+
+#: src/controls/ExtractDialog.qml:121 src/controls/NewArchiveDialog.qml:155
+msgid "Destination"
+msgstr ""
+
+#: src/controls/ArchivePage.qml:269
+msgid "Drop files in here to add them to the archive."
+msgstr ""
+
+#: src/controls/ArchivePage.qml:177
+msgid "Drop files in here to compress them."
+msgstr ""
+
+#: src/controls/NewArchiveDialog.qml:303
+msgid "Encrypt the archive with AES-256"
+msgstr ""
+
+#: src/controls/NewArchiveDialog.qml:337
+msgid "Enter a password"
+msgstr ""
+
+#: src/controls/NewArchiveDialog.qml:364
+msgid "Enter the password again"
+msgstr ""
+
+#: src/controls/NewArchiveDialog.qml:372
+msgid "Enter the same password again."
+msgstr ""
+
+#: src/controls/ArchivePage.qml:93 src/controls/ExtractDialog.qml:60
+#: src/controls/ExtractDialog.qml:64
+msgid "Extract"
+msgstr ""
+
+#: src/controls/ExtractDialog.qml:69
+msgid "Extract this archive into a new folder."
+msgstr ""
+
+#: src/controls/ArchivePage.qml:98
+msgid "Extract to..."
+msgstr ""
+
+#: src/controls/ArchivePage.qml:54
+msgid "Extraction Ready"
+msgstr ""
+
+#: src/controls/ExtractDialog.qml:98
+msgid "Extraction folder"
+msgstr ""
+
+#: src/controls/ArchivePage.qml:46 src/controls/ArchivePage.qml:57
+msgid "Failed"
+msgstr ""
+
+#: src/controls/NewArchiveDialog.qml:118
+msgid "Failed to compress"
+msgstr ""
+
+#: src/controls/NewArchiveDialog.qml:252
+msgid "Fast"
+msgstr ""
+
+#: src/controls/NewArchiveDialog.qml:118
+msgid "File compressed successfully"
+msgstr ""
+
+#: src/controls/ExtractDialog.qml:96
+msgid "Folder name"
+msgstr ""
+
+#: src/controls/ExtractDialog.qml:105 src/controls/ExtractDialog.qml:276
+msgid "Folder name can not be empty."
+msgstr ""
+
+#: src/code/compressedfile.cpp:149
+msgid "Gzip"
+msgstr ""
+
+#: src/code/compressedfile.cpp:169
+msgid "LZMA2"
+msgstr ""
+
+#: src/controls/NewArchiveDialog.qml:279
+msgid "Maximum"
+msgstr ""
+
+#: src/controls/ArchivePage.qml:133
+msgid "Name"
+msgstr ""
+
+#: src/controls/NewArchiveDialog.qml:141
+msgid "Name of the new archive, without its extension."
+msgstr ""
+
+#: src/controls/ExtractDialog.qml:107
+msgid "Name of the new folder for the extracted files."
+msgstr ""
+
+#: src/controls/NewArchiveDialog.qml:580
+msgid "No compression algorithm is available for this archive format."
+msgstr ""
+
+#: src/controls/NewArchiveDialog.qml:40 src/controls/NewArchiveDialog.qml:477
+msgid "No supported compression tools were found in PATH."
+msgstr ""
+
+#: src/controls/NewArchiveDialog.qml:103
+msgid "OK"
+msgstr ""
+
+#: src/controls/ArchivePage.qml:233
+msgid "Open"
+msgstr ""
+
+#: src/controls/ArchivePage.qml:239
+msgid "Open with"
+msgstr ""
+
+#: src/controls/NewArchiveDialog.qml:335
+msgid "Password"
+msgstr ""
+
+#: src/controls/NewArchiveDialog.qml:344 src/controls/NewArchiveDialog.qml:595
+msgid "Password cannot be empty."
+msgstr ""
+
+#: src/controls/NewArchiveDialog.qml:301
+msgid "Password protection"
+msgstr ""
+
+#: src/controls/NewArchiveDialog.qml:372 src/controls/NewArchiveDialog.qml:601
+msgid "Passwords do not match."
+msgstr ""
+
+#: src/controls/ArchivePage.qml:226
+msgid "Preview"
+msgstr ""
+
+#: src/controls/NewArchiveDialog.qml:344
+msgid "Protect access to the archive contents."
+msgstr ""
+
+#: src/controls/ArchivePage.qml:69
+msgid "Search"
+msgid_plural "Search %1 files"
+msgstr[0] ""
+msgstr[1] ""
+
+#: src/controls/ArchivePage.qml:151
+msgid "Size"
+msgstr ""
+
+#: src/code/compressedfile.cpp:131
+msgid "TAR"
+msgstr ""
+
+#: src/controls/NewArchiveDialog.qml:305
+msgid "TAR does not provide an encryption layer"
+msgstr ""
+
+#: src/controls/ArchivePage.qml:54
+msgid "The archive contents have been extracted."
+msgstr ""
+
+#: src/controls/ArchivePage.qml:46
+msgid "The archive could not be created."
+msgstr ""
+
+#: src/controls/ArchivePage.qml:57
+msgid "The extraction has failed."
+msgstr ""
+
+#: src/controls/ArchivePage.qml:43
+msgid "The new file is now ready."
+msgstr ""
+
+#: src/code/compressedfile.cpp:145
+msgid "Uncompressed"
+msgstr ""
+
+#: src/code/compressedfile.cpp:157
+msgid "XZ"
+msgstr ""
+
+#: src/code/compressedfile.cpp:103
+msgid "ZIP"
+msgstr ""
+
+#: src/code/compressedfile.cpp:161
+msgid "Zstandard"
+msgstr ""
