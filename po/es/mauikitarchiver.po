@@ -22,7 +22,7 @@ msgstr ""
 # Machine translated by TolkTolk.
 # TolkTolk records:
 # [["1ea844ff871ed5d99d4f1fb6021932df4c0eca89bf8e8170f191e020041d5223",
-# "contextual:c2aa570526bc6bdd8c03896ccf6cf2074e2d70707bc70835a710d92e3dae4a69"]]
+# "contextual:05f252510ba2d39d50522cc6d3a8ca29e69547c8aefb25aee6acd5cbc9fcdc55"]]
 #: src/code/compressedfile.cpp:168
 msgid "7ZIP"
 msgstr "7ZIP"
@@ -30,7 +30,7 @@ msgstr "7ZIP"
 # Machine translated by TolkTolk.
 # TolkTolk records:
 # [["fee66f8336729c716f4a53a5f40c22bc799ee5357230acc50ff3bf119cbd1bc3",
-# "contextual:dca4550484087dbb4c393257fb0b92863dc3d3f04f4e2d42f075977f41693aee"]]
+# "contextual:be27eb1c1395f7cbe014b3440355ee0e669ba836979ff7ae56f717578ec442cb"]]
 #: src/controls/NewArchiveDialog.qml:589
 msgid "AES-256 encryption is not available for this archive format."
 msgstr ""
@@ -38,11 +38,11 @@ msgstr ""
 
 # Machine translated by TolkTolk.
 # TolkTolk records:
-# [["219669007848290abf8b4ea9816ac87273306e3cb6bd9afe5bcb97608110192e",
-# "contextual:da4a8314090d303e18ef24dea66ae62015c1f6e8da93e5accb318a6096c24dff"]]
+# [["4db825fa356a9564bc2030c6c0b530f2ce9c49840ae6479d3787ee8166245dfe",
+# "contextual:0a5166e3cfbe1a62b587d266c28323bd61c83125d460a6ee711960a54fc841fa"]]
 #: src/controls/NewArchiveDialog.qml:306
 msgid "AES-256 encryption requires 7-Zip"
-msgstr "La encriptación AES-256 requiere 7-Zip."
+msgstr "La encriptación AES-256 requiere 7-Zip"
 
 #: src/controls/ArchivePage.qml:268
 msgid "Add here"
@@ -51,7 +51,7 @@ msgstr "Añadir aquí"
 # Machine translated by TolkTolk.
 # TolkTolk records:
 # [["267f4931de6f8625289a3f750c449303b280366574305b44164294859318c55c",
-# "contextual:759498b5fd7b1af1c66abf54aa66daefc71392d032dcf831a4236aca1056692c"]]
+# "contextual:d720d4ce03976e16e0caf5cc7152e6eec73c5664cf2a0cbb6629450b93819e86"]]
 #: src/controls/ExtractDialog.qml:106 src/controls/ExtractDialog.qml:282
 #: src/controls/ExtractDialog.qml:301
 msgid "An extraction folder with the same name already exists."
@@ -64,7 +64,7 @@ msgstr "Archivador preparado"
 # Machine translated by TolkTolk.
 # TolkTolk records:
 # [["93dd14cc257ecf0da12f61d61a3fe97af04524e84ad7949bd81de59df1476fce",
-# "contextual:d0433c5e9b7e86ee325d1fb73af0ee1fb9b233d4a748275986cdc5d1aadb6de7"]]
+# "contextual:53b9b5728159ff10570e21bdbd7b889f86285986d844c6dfdcabb1ed7a07c05f"]]
 #: src/controls/NewArchiveDialog.qml:500
 msgid "Archive already exists. Try with another name."
 msgstr "El archivo ya existe. Intente usar otro nombre."
@@ -72,7 +72,7 @@ msgstr "El archivo ya existe. Intente usar otro nombre."
 # Machine translated by TolkTolk.
 # TolkTolk records:
 # [["d3bc680bc0c54772d5bd274b67ee50fa10830f346ee43e59514e37e249ddf54c",
-# "contextual:cc5e5fca68d8d967b58522b50d93360077b432078fc2114563d3da8671e4ad6d"]]
+# "contextual:34583d5ee8049c162372457a1d6f8403141aec0db2c8350e2d2c0eb497882e3f"]]
 #: src/controls/NewArchiveDialog.qml:178
 msgid "Archive format"
 msgstr "Formato de archivo"
@@ -84,7 +84,7 @@ msgstr "Nombre del archivo"
 # Machine translated by TolkTolk.
 # TolkTolk records:
 # [["cb37aaf92f180f53ce3d7149f69159ba3791502bc47374de69de24520776367a",
-# "contextual:e0be60f62f907e85f7945faae4062788360abe383a66a4babaf050c15aaf9376"]]
+# "contextual:822aacbf44fe6e93d9247ec0c0973ddea1b23ace9dee6444512c578449cb2fb3"]]
 #: src/controls/NewArchiveDialog.qml:140 src/controls/NewArchiveDialog.qml:491
 msgid "Archive name cannot be empty."
 msgstr "El nombre del archivo no puede estar vacío."
@@ -92,7 +92,7 @@ msgstr "El nombre del archivo no puede estar vacío."
 # Machine translated by TolkTolk.
 # TolkTolk records:
 # [["1ea6a89b968e8b8b7abcc856a66c6e457689e773873699ff3296a16380fe4101",
-# "contextual:7d93a6224f2be432508c59da19382e7fcb899eeb5b4f57613fe41eeb7108278e"]]
+# "contextual:aa39bc21c8282ca07d7ae1cc4ec7f1db8f2371ea93392dfb7ffa98f83cf1c1c7"]]
 #: src/controls/ExtractDialog.qml:270 src/controls/NewArchiveDialog.qml:485
 msgid "Base location does not exist. Try a different location."
 msgstr "La ubicación base no existe. Intente otra ubicación."
@@ -100,55 +100,56 @@ msgstr "La ubicación base no existe. Intente otra ubicación."
 # Machine translated by TolkTolk.
 # TolkTolk records:
 # [["88088f31d72976d42bbb6578e17bad3908ac7651a7438b0bb2a76f62f483df92",
-# "contextual:774ad8ec309d5c3669eea21771c897414b76eafdfc9e8d7d07568da1060de526"]]
+# "contextual:b2d4915eb7d05f9f68a0c5518f6f483a55f909a111d6f78f4a43ca5163e7838e"]]
 #: src/controls/ExtractDialog.qml:139
 msgid "Browse"
 msgstr "Navegar"
 
 # Machine translated by TolkTolk.
 # TolkTolk records:
-# [["91bfcfff01873067535b71447c986dd9744f06b4e5abfe8086f808718cbd1648",
-# "contextual:90ac9c19589ad9bbc56457ac4db0b8f1e28124bb2b967706adb9a6baf4a6ede6"]]
+# [["09e61bc3a2412f610b1784706d9ed9e8b4d9eb29e8d0e415e888b4172beae8d3",
+# "contextual:8b0d4e09cb26e7933536a7a37290955708553169d0c622a931e8af773a67bf1a"]]
 #: src/code/compressedfile.cpp:153
 msgid "Bzip2"
-msgstr "Bzip2"
+msgstr "bzip2"
 
 # Machine translated by TolkTolk.
 # TolkTolk records:
 # [["f213c041507fb409851374f7497360806ab87b775207192d17e715dc8f5ace32",
-# "contextual:dbe7ebd85579f46c24a79933f75dbae86fc16897024bf84421740e9a72218265"]]
+# "contextual:ad9aad0f104e48908bc769bc43ca81b6a139647a3b93107965d0ee0836acc41f"]]
 #: src/controls/NewArchiveDialog.qml:167
 msgid "Choose"
 msgstr "Elegir"
 
 # Machine translated by TolkTolk.
 # TolkTolk records:
-# [["e1d37dce9fa6600c19a83e8390e5480e04a535ccd10a582741a0f4bc0dfaee18",
-# "contextual:0b9b25d02551bb7fdd018e19c90f294ce46ac8df92a197c3e65fc9b3a906860f"]]
+# [["8230b1a9d4fdf555a9a8786ebc8d65c8207daeda29ffdc92645cca8f49d46db7",
+# "contextual:ae363e7446daed2b780e8a94d135a017fee994983c09b7b50b31cf280943ba13"]]
 #: src/controls/NewArchiveDialog.qml:244
 msgid "Choose how aggressively the archive should be compressed"
-msgstr "Elegir el nivel de compresión del archivo"
+msgstr ""
+"Elija el nivel de agresividad con el que se debe comprimir el archivo."
 
 # Machine translated by TolkTolk.
 # TolkTolk records:
-# [["765f78e7a1eb8d0aa5f17415e0936db10db5c99a776a9299cc93542da8870181",
-# "contextual:acc7e3bc0650628551c06cebda63d7a79f6b111ab599c84aa0156021ba3444a1"]]
+# [["bf2b0f854ec7fa65a9075f7918d8a87c4f37b946d75512a9ed4a98156fbfdc7e",
+# "contextual:b266a9d3248e325c9413be0b5a0498e4b2d3401ef0f88ec1d8a5eed3547faf4a"]]
 #: src/controls/NewArchiveDialog.qml:206
 msgid "Choose how to compress the archive contents."
-msgstr "Elegir cómo comprimir los contenidos del archivo"
+msgstr "Elige cómo comprimir el contenido del archivo."
 
 # Machine translated by TolkTolk.
 # TolkTolk records:
-# [["113ec93878c456931a724f00b3c1b0fa722b645a1764433b6ff5a05efc78b854",
-# "contextual:9a17dbeba63532d1eb5a74d296a02ffea0802546542628ae9014bd520ad23846"]]
+# [["85edfe5d3255920424d05f9bf158351d38893b4e376ae53ef9dbd758ef6bfb8d",
+# "contextual:5da7aadb3dc5dbf2a1bbb526f1a821a5f563d9d9f891e3cac0754f061648de64"]]
 #: src/controls/NewArchiveDialog.qml:179
 msgid "Choose the archive container"
-msgstr "Elegir el contenedor de archivo"
+msgstr "Elija el contenedor de archivo"
 
 # Machine translated by TolkTolk.
 # TolkTolk records:
 # [["bff1ad201471ab37544cfc76faeaf90774630cc2800439a6ed1a2855d9162de6",
-# "contextual:d04931b120497537aeb7631b116d5bbcc92e12ba69d1abdf9fd1f3d68a17a9cd"]]
+# "contextual:0fc2a701d3ac33e9fef6a4a1999181e0f29455d4ac944f1a849d435535f27502"]]
 #: src/controls/ExtractDialog.qml:122
 msgid "Choose the folder that will contain the extraction folder."
 msgstr "Elija la carpeta que contendrá la carpeta de extracción."
@@ -160,7 +161,7 @@ msgstr "Comprimir"
 # Machine translated by TolkTolk.
 # TolkTolk records:
 # [["f78aaeb34d59013e3f8b782e6c976c3cd8f6df37d8927793221fc1ac3fbc8ea0",
-# "contextual:fa7b52cde5642694d480f700dfa05344c4f3a697f88785839b7ca5c86f7aac11"]]
+# "contextual:a634b5118ebcea869424bc21702762c19450e942d277f1b4201b7581b6b8e66b"]]
 #: src/controls/NewArchiveDialog.qml:205
 msgid "Compression algorithm"
 msgstr "Algoritmo de compresión"
@@ -168,7 +169,7 @@ msgstr "Algoritmo de compresión"
 # Machine translated by TolkTolk.
 # TolkTolk records:
 # [["a67c1d0d526539225daa4cea8854cb1cdf035bc221456b90f67ba6806abe6d3d",
-# "contextual:31cf263fd76e44b1c976ba431997049a28b80e46f6009e772a5d6d0ceb3bb4a7"]]
+# "contextual:480ff5a03b9727d66f954d41a29a86d412fb4a2358b597dac428f886bbef2de0"]]
 #: src/controls/NewArchiveDialog.qml:243
 msgid "Compression level"
 msgstr "Nivel de compresión"
@@ -176,7 +177,7 @@ msgstr "Nivel de compresión"
 # Machine translated by TolkTolk.
 # TolkTolk records:
 # [["9cd535f99c26ba4468e5d092cd998e6374bf33f982630e46d1c3ac305ca6dd09",
-# "contextual:271d168e66adf06a0752f3bae554ee0918dbd7f2e6f64bb780b37d3e3ec07b84"]]
+# "contextual:8a154478e2e2aa1cb6383d79af47ac8653bda45b9554ec608cf2c32180e3b1d3"]]
 #: src/controls/NewArchiveDialog.qml:362
 msgid "Confirm password"
 msgstr "Confirmar contraseña"
@@ -184,7 +185,7 @@ msgstr "Confirmar contraseña"
 # Machine translated by TolkTolk.
 # TolkTolk records:
 # [["3fe5ff266fc3ceac0e8876ee873e61da7539933236a289335529edaeada5959b",
-# "contextual:88986206811ef5aed4ca3475113c1b2015a5abdc3df698d15d3ac635a3e77936"]]
+# "contextual:1f60e033e98e2355847a532791aa2c3e14aeda5c85fe8337a43acc9d00395dcd"]]
 #: src/controls/NewArchiveDialog.qml:84
 msgid "Create"
 msgstr "Crear"
@@ -192,18 +193,18 @@ msgstr "Crear"
 # Machine translated by TolkTolk.
 # TolkTolk records:
 # [["93b2a9ef782cacd671f23432b76f56fefd2c8882329e86306764bfdd4d2a58db",
-# "contextual:5dd385903852a76096abf984a84c0610c8f360594b4e3b537a0ae5e5909f9a99"]]
+# "contextual:95d9fb04afa9d590205dbce2dbae787c05ac4578a715c9ab0028e826e9b83eff"]]
 #: src/controls/ArchivePage.qml:142
 msgid "Date"
 msgstr "Fecha"
 
 # Machine translated by TolkTolk.
 # TolkTolk records:
-# [["ea24153b85b9d98c113e045b078aba8fb19f01808f92d4edc667154bf561d923",
-# "contextual:4f9064c88dae7f8c0f62b00e0f05df53d3e74b31ce5a814e108122937b444f5d"]]
+# [["a00e54789c4200dda7016968fc0056540c09c34ec36687caa5806ba4126d43bb",
+# "contextual:873e946265af91168024d10f11824efe3b048695cb5669582ec8fad223e6a652"]]
 #: src/code/compressedfile.cpp:104
 msgid "Deflate"
-msgstr "Deflate"
+msgstr "Descompresión"
 
 #: src/controls/ArchivePage.qml:246
 msgid "Delete"
@@ -224,31 +225,31 @@ msgstr "Suelte archivos aquí para comprimirlos."
 # Machine translated by TolkTolk.
 # TolkTolk records:
 # [["0c84dd05530a938df9561bca35f90a484def9aec501b9482a1839b97cffed4fc",
-# "contextual:61ce342c421b80a8c489ffa463689a7621daba6e0637f98086561f9ec89e7c27"]]
+# "contextual:bd77ced02263e2e3566fe809395b81025b9483e521d2d1f5df2401193d1ba572"]]
 #: src/controls/NewArchiveDialog.qml:303
 msgid "Encrypt the archive with AES-256"
 msgstr "Cifrar el archivo con AES-256"
 
 # Machine translated by TolkTolk.
 # TolkTolk records:
-# [["bb500149d0cef307f928f2a8287f381a66cdd48c9da31437afc951de801ad858",
-# "contextual:2f6a0865ce2ebe17eb0865ce9942d43674bba2667b8b0da0c5b4768e28b56d58"]]
+# [["d8bf11de1ac811fd20886c98159029a9fad84fbe6f8c79e3c5d3e9719fbde391",
+# "contextual:a0c4d722ace5096a6c807cde8487079546c8e0ec79399085f7460ccebe0ba7a3"]]
 #: src/controls/NewArchiveDialog.qml:337
 msgid "Enter a password"
-msgstr "Introducir una contraseña"
+msgstr "Introduzca una contraseña"
 
 # Machine translated by TolkTolk.
 # TolkTolk records:
-# [["e57395342dfd59ef3c47c23f9160598b756884c373c25e1e04f6c57899cb5070",
-# "contextual:33b00d7da6cddd2038a475967d64c5f88617fd3e242aa0edb11df1662e2a843b"]]
+# [["a76df1dcae9273e87327fd97ab00fa12833d4c1f39b8e4df52f62f48d803ed93",
+# "contextual:edc85418662cb9dbb140996dc1ef5bad671e12939cafd82eff86d93c67179fb7"]]
 #: src/controls/NewArchiveDialog.qml:364
 msgid "Enter the password again"
-msgstr "Introducir la contraseña de nuevo"
+msgstr "Introduzca la contraseña de nuevo"
 
 # Machine translated by TolkTolk.
 # TolkTolk records:
 # [["08ecb6176d80f648077167c6fa93b676e535611248b5641db539d803b5dcf917",
-# "contextual:9de073702acd91ca42853f3ffcca50a0009594881342d90656efbce389fdcfe9"]]
+# "contextual:ac5e75e58b07f89f102ecee68b7ad150a1711fbd10226f6b68368624dab6e885"]]
 #: src/controls/NewArchiveDialog.qml:372
 msgid "Enter the same password again."
 msgstr "Introduzca la misma contraseña de nuevo."
@@ -260,11 +261,11 @@ msgstr "Extraer"
 
 # Machine translated by TolkTolk.
 # TolkTolk records:
-# [["4a52684671135601152bcee29ddba5bc5787a3e3aa8cb92f53ed2da0cf60bdd9",
-# "contextual:f850b427b25f16f094b927a904a53b4e82e704c04fab8c73c59a2fcc929a6df9"]]
+# [["33f7e4028a48e919a19305e73bdb7ee614a875f9d81e210f3b37e7ba50ab8c57",
+# "contextual:b6cf02bf9855f23d12c46f4fdb8848f86c58340e45a7cd09da29082c2a5da3ce"]]
 #: src/controls/ExtractDialog.qml:69
 msgid "Extract this archive into a new folder."
-msgstr "Extraiga esta archiva en una nueva carpeta."
+msgstr "Extraja este archivo a una nueva carpeta."
 
 #: src/controls/ArchivePage.qml:98
 msgid "Extract to..."
@@ -277,7 +278,7 @@ msgstr "Extracción preparada"
 # Machine translated by TolkTolk.
 # TolkTolk records:
 # [["add4c56a58f0daef31754e9fbae6368a35cc568a9cf81c07aa2c17eedb193d5a",
-# "contextual:c1587327e88ebded18bd9c6442019567e4bbdec246fe26431eb4844a21d6ab6f"]]
+# "contextual:900a6bbab335c19e132d51fdfea52d27dedb5018dda3b4938014e3d25e955f89"]]
 #: src/controls/ExtractDialog.qml:98
 msgid "Extraction folder"
 msgstr "Carpeta de extracción"
@@ -293,7 +294,7 @@ msgstr "La compresión ha fallado"
 # Machine translated by TolkTolk.
 # TolkTolk records:
 # [["76495f26e6c562ddf0efc3afa90232919e4efa3deefdc4a2d3f2ce9677d34a11",
-# "contextual:40cb5de25888e083fee5589ac7ce859d65043bb8407b047ee86ed2e2be4ecdee"]]
+# "contextual:fa6a4a3a0f9083eb8e39ccd292168152ca02d8c09102b66dec8b3ad9a105cbb2"]]
 #: src/controls/NewArchiveDialog.qml:252
 msgid "Fast"
 msgstr "Rápido"
@@ -305,7 +306,7 @@ msgstr "Archivo comprimido correctamente"
 # Machine translated by TolkTolk.
 # TolkTolk records:
 # [["c5b2e77fff3abcca65683a5805d4a06e43461dc1bbb7fc1a64d31e02170f600e",
-# "contextual:c7b5cf17c85bbb435795ccaac0f9f86a4f99fa6b2b63213d23cd07a5d46a2d3d"]]
+# "contextual:e397e4758458a7c7d9083907316059d2d26ef8034b42605ad85a0524f122f5bc"]]
 #: src/controls/ExtractDialog.qml:96
 msgid "Folder name"
 msgstr "Nombre de la carpeta"
@@ -313,7 +314,7 @@ msgstr "Nombre de la carpeta"
 # Machine translated by TolkTolk.
 # TolkTolk records:
 # [["bd3c1925de33c080b3bea0045c4efbcb778cd616b904b507451f01df3f7d422c",
-# "contextual:27ed525d5673735e3641c995f7354ba3571aca242b71502ed57697346e38c93a"]]
+# "contextual:d8460a1e3eb513469c0a66eacf7334e2dcfc0e49161b643a31b1857c7537c411"]]
 #: src/controls/ExtractDialog.qml:105 src/controls/ExtractDialog.qml:276
 msgid "Folder name can not be empty."
 msgstr "El nombre de la carpeta no puede estar vacío."
@@ -321,7 +322,7 @@ msgstr "El nombre de la carpeta no puede estar vacío."
 # Machine translated by TolkTolk.
 # TolkTolk records:
 # [["5eb190ffd78e0e3c89682378b45a9b879102720a19a965f65dc7aef49d34f843",
-# "contextual:1e46e124382ee603b0544d97ba3c1b893e1ebc0af829bee27f0d72ea6f46f574"]]
+# "contextual:be91c9d17bdecab1b415fa49265dd1c98e9397e0b9016674aea59fcd7d318115"]]
 #: src/code/compressedfile.cpp:149
 msgid "Gzip"
 msgstr "Gzip"
@@ -329,7 +330,7 @@ msgstr "Gzip"
 # Machine translated by TolkTolk.
 # TolkTolk records:
 # [["d2b6479ca67bd3611e492480d3b8bb84965c5e9e03cda2dad557988152c7a5de",
-# "contextual:a1e3ff80638e70a6bd496edd5dde69f19fb840cdc460964480792254b2d5353e"]]
+# "contextual:9c57506140df709f12f364323b697e17d58450f63ad12a01791ccfb251cbcca7"]]
 #: src/code/compressedfile.cpp:169
 msgid "LZMA2"
 msgstr "LZMA2"
@@ -337,7 +338,7 @@ msgstr "LZMA2"
 # Machine translated by TolkTolk.
 # TolkTolk records:
 # [["994d51043f7d69518a08ec17a9caed87f9ea9d26337be9d3eb22348128ed68d9",
-# "contextual:b59c3d678f094aff2c87c3d8be6e7f67e2305e2de8ef8854369869ddaf2f1d68"]]
+# "contextual:c5b0255cbc1f1c144f1f5a6c698ae02d71c3539225720dc12bc3adac61e9efbb"]]
 #: src/controls/NewArchiveDialog.qml:279
 msgid "Maximum"
 msgstr "Máximo"
@@ -345,7 +346,7 @@ msgstr "Máximo"
 # Machine translated by TolkTolk.
 # TolkTolk records:
 # [["562bb15757a8b593d6fdc812b0767c0e198bf7d8e19157933110de09c9db9012",
-# "contextual:c9efa292c8db1077495793d892e12d434a9b6b57032fca7ca809e050871eb34d"]]
+# "contextual:a4d28984083635e7db9afb1e82a2be62b9fc15c471336403dbc7a8b0462d7f7b"]]
 #: src/controls/ArchivePage.qml:133
 msgid "Name"
 msgstr "Nombre"
@@ -353,7 +354,7 @@ msgstr "Nombre"
 # Machine translated by TolkTolk.
 # TolkTolk records:
 # [["515cd267e1bef810fd641cafab6b86fc55e0c6388405749c39a7b634a8bda11d",
-# "contextual:92e596ccb350ee3088f0faf30bab84cf76c59d585d41c26b488e2b118bf66dc7"]]
+# "contextual:f0b039f1daed95b073ee3b894d78204dbf7c995fe4bf45d6a6e72730bd567339"]]
 #: src/controls/NewArchiveDialog.qml:141
 msgid "Name of the new archive, without its extension."
 msgstr "Nombre del nuevo archivo, sin su extensión."
@@ -361,7 +362,7 @@ msgstr "Nombre del nuevo archivo, sin su extensión."
 # Machine translated by TolkTolk.
 # TolkTolk records:
 # [["e4701da11700282cb3a0426a4f4f3e5de63895d6100f7fcd36cbf3841a107fcd",
-# "contextual:aa1e68ac5061c5d44955b62ac35634b645e54517954e0015b95a2dd0da1271e2"]]
+# "contextual:5f81d55b5b5ab83241f6ea796df2da435391705c9cafbb12e386c41613009264"]]
 #: src/controls/ExtractDialog.qml:107
 msgid "Name of the new folder for the extracted files."
 msgstr "Nombre de la nueva carpeta para los archivos extraídos."
@@ -369,7 +370,7 @@ msgstr "Nombre de la nueva carpeta para los archivos extraídos."
 # Machine translated by TolkTolk.
 # TolkTolk records:
 # [["8c9c19c43ca0374989cbb0e0732a545cf96e5c75833710680641191a0042b9c5",
-# "contextual:0c46b242c16a0ee555cb0bcdf37c675c7c808d6c5cfc3b4a30012d38b726ec0f"]]
+# "contextual:f14411282c804c17d636f3bb5de6ff4c3260573a3762326e63721fef64c933fe"]]
 #: src/controls/NewArchiveDialog.qml:580
 msgid "No compression algorithm is available for this archive format."
 msgstr ""
@@ -377,16 +378,18 @@ msgstr ""
 
 # Machine translated by TolkTolk.
 # TolkTolk records:
-# [["5016aec30ef2c6afcf391d0554f83a658d852f6903f261cfd53c2ea931d3775a",
-# "contextual:b985eddac04c4587e1646e4f10fa8989d8db1b9bcb2719b3b9952c96aea6f597"]]
+# [["16afef75a6e9e7271608564f97cc96fb9f8f71e21c1e3f46d444ace78c6e89df",
+# "contextual:720025b216d842331479f11cc7de113bf275989d7227f9eef42269d265d5951b"]]
 #: src/controls/NewArchiveDialog.qml:40 src/controls/NewArchiveDialog.qml:477
 msgid "No supported compression tools were found in PATH."
-msgstr "No se encontraron herramientas de compresión compatibles en PATH."
+msgstr ""
+"No se encontraron herramientas de compresión compatibles en la ruta de "
+"acceso."
 
 # Machine translated by TolkTolk.
 # TolkTolk records:
 # [["565339bc4d33d72817b583024112eb7f5cdf3e5eef0252d6ec1b9c9a94e12bb3",
-# "contextual:5c6b493927cc36c1212201dc47b0d12c08d41cbeaaa37ab08abef94dae02dd65"]]
+# "contextual:a6560b419ab1cda772d79cb5992b361a40c2ba920ab1ea7e0c909e31dc1db064"]]
 #: src/controls/NewArchiveDialog.qml:103
 msgid "OK"
 msgstr "OK"
@@ -402,7 +405,7 @@ msgstr "Abrir con"
 # Machine translated by TolkTolk.
 # TolkTolk records:
 # [["a389a638dec32538f55b0c8dc5c84f84aad65bcd5aacd5f05d36f30b71271a6b",
-# "contextual:3eee41c37d5f0015ac173c5726708130711277cff50acbe139e68516429239be"]]
+# "contextual:2309dd3de6b15288b9f4d56b78f5a277017c095ee6cb4ee37ab959f8f882e17c"]]
 #: src/controls/NewArchiveDialog.qml:335
 msgid "Password"
 msgstr "Contraseña"
@@ -410,23 +413,23 @@ msgstr "Contraseña"
 # Machine translated by TolkTolk.
 # TolkTolk records:
 # [["4d38b6aaee1ab0e4d1b6da519884310f5d1d885be9d3ba2c1af1d93745aa67bf",
-# "contextual:e5ac4ea90cff698bac69324344780e03a437548f1f05c1b91fade5495d098e60"]]
+# "contextual:36841a290f4ea1c3779c96eef7245a5c73aba01798dabbc7b28f35e3b39cb0f1"]]
 #: src/controls/NewArchiveDialog.qml:344 src/controls/NewArchiveDialog.qml:595
 msgid "Password cannot be empty."
 msgstr "La contraseña no puede estar vacía."
 
 # Machine translated by TolkTolk.
 # TolkTolk records:
-# [["30789136de20c3f79f1ccab92a3ec1012f50bdc4824001a5de226516ec61c65e",
-# "contextual:dc3a5b4b7b32f5697aae6d0bce46a0339d587a2b98cc0bad29d9a3d6ad13532a"]]
+# [["494478abed8ac25834a97a548bca7835e651338ee7f3e66886bf5e0caa437df7",
+# "contextual:ce841422cee1f880a42bf366a3282c6608ee6fac548af51fada72ca27831bdc3"]]
 #: src/controls/NewArchiveDialog.qml:301
 msgid "Password protection"
-msgstr "Protección con contraseña"
+msgstr "Protección por contraseña"
 
 # Machine translated by TolkTolk.
 # TolkTolk records:
 # [["933fabc2fe0a77a5185503c0f0cb3654a9bcd56d2381e0c76c4f1c1200d19c51",
-# "contextual:0241330268132cfc214bc8d82ec0130dc1c29a25b194f74aaa9c0fed6ac59de6"]]
+# "contextual:4f548a0001958d72a068bb842cd3df282b4391115ce15798af65ac41c91b82b0"]]
 #: src/controls/NewArchiveDialog.qml:372 src/controls/NewArchiveDialog.qml:601
 msgid "Passwords do not match."
 msgstr "Las contraseñas no coinciden."
@@ -438,7 +441,7 @@ msgstr "Vista previa"
 # Machine translated by TolkTolk.
 # TolkTolk records:
 # [["08fe3d25386924c9f3b22b4931cb825353de54ce18a8f775247e1a18d1749cfd",
-# "contextual:38b6204b8ad11f3c12fb4e9c9b5fae345e588e578d4946d79071d1cd4be55351"]]
+# "contextual:1e31c90a891658a28e5309b15971be2106aaf37a9609a1739b8904865dee2d1e"]]
 #: src/controls/NewArchiveDialog.qml:344
 msgid "Protect access to the archive contents."
 msgstr "Proteger el acceso al contenido del archivo."
@@ -456,7 +459,7 @@ msgstr "Tamaño"
 # Machine translated by TolkTolk.
 # TolkTolk records:
 # [["16a6862e095aa78fc80bb598b644371963b802a9f83ff254628379237e072466",
-# "contextual:3491d5812e5225f33f9f95ea7934acebd72285c8bdc4573f23052f4342af26e4"]]
+# "contextual:e83b42da7ca360d89d7a22b08664ddb7be5a230a55be4e7a52efc901e208f390"]]
 #: src/code/compressedfile.cpp:131
 msgid "TAR"
 msgstr "TAR"
@@ -464,7 +467,7 @@ msgstr "TAR"
 # Machine translated by TolkTolk.
 # TolkTolk records:
 # [["12ea9f728ba173c9f69147d857d83f4d1d5e46df0994e1af7121bc4d6d662222",
-# "contextual:121bb14730511687b8c67a20689a17f7fa36ffee867b855f6ea6954dc1a7dc90"]]
+# "contextual:0bece7feb1110061759dfa7abd1c99ee78166abafdeb5be3d5ac2231e07022cb"]]
 #: src/controls/NewArchiveDialog.qml:305
 msgid "TAR does not provide an encryption layer"
 msgstr "TAR no proporciona una capa de encriptación"
@@ -487,16 +490,16 @@ msgstr "El nuevo archivo está preparado."
 
 # Machine translated by TolkTolk.
 # TolkTolk records:
-# [["6a79243a41c5d8b5b080d22eabd24b1850165b24bc8e879a25d8783ba1c2397e",
-# "contextual:a8d59361d37c1b98e288b66c1a0bd737889a56484b5c87bd838bd08a093ad7db"]]
+# [["c7518683c21426d2faf7158a9ef18f8f94bf55ed48ba7554f2ec6a11710ad8ed",
+# "contextual:605c045457e8aa9e675871d2dc9429f339787cc5659bae0d55ad82fe3ac99399"]]
 #: src/code/compressedfile.cpp:145
 msgid "Uncompressed"
-msgstr "Uncompressed"
+msgstr "Descompresado"
 
 # Machine translated by TolkTolk.
 # TolkTolk records:
 # [["3c01374a220b981869ea90ab572b216bf929c389d5dd93b64882bfb4e42ec552",
-# "contextual:6ea198aed173e194e1d7265eb71495dc8a8618ed61105babfaeaaec7c1e42e5d"]]
+# "contextual:2b8e61890fd71b5ac35b452fddaf24c85552ccc2f97dde5d340d5ac0fc49045d"]]
 #: src/code/compressedfile.cpp:157
 msgid "XZ"
 msgstr "XZ"
@@ -504,7 +507,7 @@ msgstr "XZ"
 # Machine translated by TolkTolk.
 # TolkTolk records:
 # [["eaca4b30692888d0183a2b77143637676909413108ce72808d7bf7438679536a",
-# "contextual:814629ff2357ecf9197b815f8109968210d21a8170e10e22dd04efe0f02d7a84"]]
+# "contextual:bd94bafa8602eece520cc963433d47be29ffd8b43496985c33175f772d92bc77"]]
 #: src/code/compressedfile.cpp:103
 msgid "ZIP"
 msgstr "ZIP"
@@ -512,7 +515,7 @@ msgstr "ZIP"
 # Machine translated by TolkTolk.
 # TolkTolk records:
 # [["57925ab234052444507b69a05659c122e2096dc2a8dcd2adde3904d4af324f44",
-# "contextual:8473f77d3ee2c6dd04da275a56f1eaa774cbf60b5bbe4a8419c80a7eb65ec93c"]]
+# "contextual:38116926b63b67f6643410ed311382dc75ca8431cba608f4be06a8a877d8dbf8"]]
 #: src/code/compressedfile.cpp:161
 msgid "Zstandard"
 msgstr "Zstandard"
