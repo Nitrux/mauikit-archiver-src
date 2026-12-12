@@ -14,6 +14,8 @@
 #include <QDir>
 #include <QFileInfo>
 #include <QProcess>
+#include <QCoreApplication>
+#include <QPointer>
 #include <QStandardPaths>
 
 #include <KLocalizedString>
@@ -769,6 +771,17 @@ bool Compressor::compress(const QStringList &files, const QUrl &where, const QSt
 
 bool Compressor::compressWithOptions(const QStringList &files, const QUrl &where, const QString &fileName, const QVariantMap &algorithm, int level, const QString &password)
 {
+    return compressWithOptionsImpl(files, where, fileName, algorithm, level, password, false);
+}
+
+void Compressor::compressWithOptionsAsync(const QStringList &files, const QUrl &where, const QString &fileName, const QVariantMap &algorithm, int level, const QString &password)
+{
+    if (!m_compressionRunning)
+        compressWithOptionsImpl(files, where, fileName, algorithm, level, password, true);
+}
+
+bool Compressor::compressWithOptionsImpl(const QStringList &files, const QUrl &where, const QString &fileName, const QVariantMap &algorithm, int level, const QString &password, bool asynchronous)
+{
     const auto program = algorithm.value(QStringLiteral("program")).toString();
     const auto extension = algorithm.value(QStringLiteral("extension")).toString();
     const auto formatId = algorithm.value(QStringLiteral("formatId")).toString();
@@ -867,6 +880,42 @@ bool Compressor::compressWithOptions(const QStringList &files, const QUrl &where
     }
 
     arguments << relativePaths;
+
+    if (asynchronous)
+    {
+        // The operation can finish after its dialog is closed. The process owns
+        // its cleanup; completion is delivered only while the caller exists.
+        auto *process = new QProcess(QCoreApplication::instance());
+        const QPointer<Compressor> owner(this);
+        m_compressionRunning = true;
+        process->setProgram(program);
+        process->setArguments(arguments);
+        process->setWorkingDirectory(commonPath);
+        process->setStandardOutputFile(QProcess::nullDevice());
+        connect(process, &QProcess::errorOccurred, process, [process, owner, archivePath](QProcess::ProcessError error) {
+            if (error != QProcess::FailedToStart)
+                return;
+            process->deleteLater();
+            if (owner)
+            {
+                owner->m_compressionRunning = false;
+                Q_EMIT owner->compressionFinished(QUrl::fromLocalFile(archivePath).toString(), false);
+            }
+        });
+        connect(process, &QProcess::finished, process, [process, owner, archivePath, program, arguments](int code, QProcess::ExitStatus status) {
+            const bool ok = status == QProcess::NormalExit && code == 0 && QFileInfo::exists(archivePath);
+            if (!ok)
+                qWarning() << "Compression command failed" << program << redactedArguments(arguments) << code << process->readAllStandardError();
+            process->deleteLater();
+            if (owner)
+            {
+                owner->m_compressionRunning = false;
+                Q_EMIT owner->compressionFinished(QUrl::fromLocalFile(archivePath).toString(), ok);
+            }
+        });
+        process->start();
+        return true;
+    }
 
     QProcess process;
     process.setProgram(program);

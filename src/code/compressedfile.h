@@ -39,8 +39,12 @@ public:
 public Q_SLOTS:
     bool compress(const QStringList &files, const QUrl &where, const QString &fileName, const int &compressTypeSelected);
     bool compressWithOptions(const QStringList &files, const QUrl &where, const QString &fileName, const QVariantMap &algorithm, int level, const QString &password);
+    // Reports completion through compressionFinished; the synchronous API above is unchanged.
+    void compressWithOptionsAsync(const QStringList &files, const QUrl &where, const QString &fileName, const QVariantMap &algorithm, int level, const QString &password);
 
 private:
+    bool compressWithOptionsImpl(const QStringList &files, const QUrl &where, const QString &fileName, const QVariantMap &algorithm, int level, const QString &password, bool asynchronous);
+    bool m_compressionRunning = false;
     QString m_defaultSaveDir;
     QSettings *m_settings;
     QVariantList m_availableAlgorithms;

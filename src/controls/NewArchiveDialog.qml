@@ -508,7 +508,7 @@ Maui.InfoDialog
     function compress()
     {
         const password = _passwordSwitch.checked ? _passwordField.text : ""
-        _compressor.compressWithOptions(control.urls, control.destinationUrl, _archiveNameField.text, control.currentAlgorithm, control.compressionLevel, password)
+        _compressor.compressWithOptionsAsync(control.urls, control.destinationUrl, _archiveNameField.text, control.currentAlgorithm, control.compressionLevel, password)
     }
 
     function clear()
