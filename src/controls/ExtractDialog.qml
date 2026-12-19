@@ -82,7 +82,7 @@ Maui.InputDialog
         if(!control.validate(directoryName))
             return
 
-        Arc.StaticArchive.extract(control.fileUrl, control.ensureDirectoryUrl(control.destination), directoryName)
+        Arc.StaticArchive.extractAsync(control.fileUrl, control.ensureDirectoryUrl(control.destination), directoryName)
         close()
     }
 

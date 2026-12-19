@@ -14,6 +14,10 @@
 #include <QDir>
 #include <QFileInfo>
 #include <QProcess>
+#include <QFutureWatcher>
+#include <QThread>
+#include <QtConcurrent>
+#include <memory>
 #include <QCoreApplication>
 #include <QPointer>
 #include <QStandardPaths>
@@ -261,6 +265,8 @@ CompressedFileModel::CompressedFileModel(CompressedFile *parent)
 
 CompressedFile::~CompressedFile()
 {
+    if (m_openCancel)
+        m_openCancel->store(true);
     qDeleteAll(m_previews);
     if(m_archive)
     {
@@ -276,8 +282,6 @@ const FMH::MODEL_LIST &CompressedFileModel::items() const
 
 void CompressedFileModel::setEntries(FMH::MODEL_LIST list)
 {
-    m_list.clear();
-
     Q_EMIT this->preListChanged();
 
     m_list = list;
@@ -371,6 +375,11 @@ void CompressedFile::goToRoot()
 
 void CompressedFile::close()
 {
+    m_openPending = false;
+    if (m_openCancel)
+        m_openCancel->store(true);
+    qDeleteAll(m_previews);
+    m_previews.clear();
     if (!m_archive)
         return;
 
@@ -385,6 +394,11 @@ void CompressedFile::close()
 
 void CompressedFile::open()
 {
+    m_openPending = false;
+    if (m_openCancel)
+        m_openCancel->store(true);
+    qDeleteAll(m_previews);
+    m_previews.clear();
     if (m_archive)
     {
         m_archive->close();
@@ -412,22 +426,28 @@ QString CompressedFile::temporaryFile(const QString &path)
         return m_previews.value(path)->url();
     }
 
-    auto preview = new TemporaryFile;
-    m_previews.insert(path, preview);
-
-    auto file = getFile(path);
-    preview->setData(file->data(), file->name());
-    return preview->url();
+    const auto *file = getFile(path);
+    if (!file)
+        return {};
+    std::unique_ptr<QIODevice> source(file->createDevice());
+    auto preview = std::make_unique<TemporaryFile>();
+    if (!preview->setData(source.get(), file->name()))
+        return {};
+    const auto url = preview->url();
+    m_previews.insert(path, preview.release());
+    return url;
 }
 
 bool CompressedFile::addFiles(const QStringList &urls, const QString &path)
 {
-    if(urls.isEmpty() || path.isEmpty())
+    if (urls.isEmpty() || path.isEmpty() || !m_archive || !m_archive->isOpen())
     {
         return false;
     }
 
     bool success = false;
+    qDeleteAll(m_previews);
+    m_previews.clear();
 
     m_archive->close();
     m_archive->open(QIODevice::ReadWrite);
@@ -963,6 +983,120 @@ KArchive *CompressedFile::getKArchiveObject(const QUrl &url)
     return nullptr;
 }
 
+namespace {
+struct OpenArchiveResult
+{
+    std::unique_ptr<KArchive> archive;
+    FMH::MODEL_LIST entries;
+    bool validDirectory = false;
+    ~OpenArchiveResult()
+    {
+        if (archive && archive->device() && archive->device()->thread() != QThread::currentThread())
+        {
+            auto *retired = archive.release();
+            QMetaObject::invokeMethod(retired->device(), [retired]() { delete retired; }, Qt::QueuedConnection);
+        }
+    }
+};
+}
+
+void CompressedFile::setUrlAsync(const QUrl &url)
+{
+    if (url == m_url)
+        return;
+    close();
+    delete m_archive;
+    m_archive = nullptr;
+    m_model->setEntries({});
+    m_url = url;
+    m_fileName = QFileInfo(url.toLocalFile()).baseName();
+    Q_EMIT urlChanged();
+    Q_EMIT fileNameChanged(m_fileName);
+    m_openPending = true;
+    startPendingOpen();
+}
+
+void CompressedFile::startPendingOpen()
+{
+    if (m_openRunning || !m_openPending)
+        return;
+    m_openPending = false;
+    m_openRunning = true;
+    const auto url = m_url;
+    const auto path = m_currentPath;
+    const auto cancelled = std::make_shared<std::atomic_bool>(false);
+    m_openCancel = cancelled;
+    const QPointer<QThread> destinationThread(thread());
+    using Result = std::shared_ptr<OpenArchiveResult>;
+    auto *watcher = new QFutureWatcher<Result>(this);
+    connect(watcher, &QFutureWatcher<Result>::finished, this, [this, watcher, cancelled, path]() {
+        auto result = watcher->result();
+        watcher->deleteLater();
+        m_openRunning = false;
+        if (!cancelled->load())
+        {
+            delete m_archive;
+            m_archive = result->archive.release();
+            m_opened = m_archive && m_archive->isOpen();
+            Q_EMIT openedChanged(m_opened);
+            if (result->validDirectory)
+            {
+                setCurrentPath(path);
+                m_model->setEntries(std::move(result->entries));
+            }
+        }
+        startPendingOpen();
+    });
+    watcher->setFuture(QtConcurrent::run([url, path, cancelled, destinationThread]() {
+        auto result = std::make_shared<OpenArchiveResult>();
+        if (cancelled->load())
+            return result;
+        result->archive.reset(getKArchiveObject(url));
+        if (!result->archive || !result->archive->open(QIODevice::ReadOnly))
+        {
+            result->archive.reset();
+            return result;
+        }
+        const auto *entry = result->archive->directory()->entry(path);
+        if (entry && entry->isDirectory())
+        {
+            result->validDirectory = true;
+            const auto *directory = static_cast<const KArchiveDirectory *>(entry);
+            for (const auto &name : directory->entries())
+            {
+                if (cancelled->load())
+                {
+                    result->archive.reset();
+                    result->entries.clear();
+                    result->validDirectory = false;
+                    return result;
+                }
+                const auto *item = directory->entry(name);
+                result->entries.append(FMH::MODEL{
+                    {FMH::MODEL_KEY::IS_DIR, item->isDirectory() ? "true" : "false"},
+                    {FMH::MODEL_KEY::LABEL, item->name()},
+                    {FMH::MODEL_KEY::ICON, item->isDirectory() ? "folder" : FMStatic::getIconName(item->name())},
+                    {FMH::MODEL_KEY::DATE, item->date().toString()},
+                    {FMH::MODEL_KEY::PATH, QString(path + "%1/").arg(item->name())},
+                    {FMH::MODEL_KEY::USER, item->user()}});
+            }
+        }
+        if (!cancelled->load() && destinationThread && result->archive->device())
+        {
+            QObject *resource = result->archive->device();
+            while (resource->parent())
+                resource = resource->parent();
+            resource->moveToThread(destinationThread.data());
+            if (resource->thread() == destinationThread.data())
+                return result;
+        }
+        result->archive.reset();
+        result->entries.clear();
+        result->validDirectory = false;
+        return result;
+    }));
+}
+
 void CompressedFile::setUrl(const QUrl &url)
 {
     if (m_url == url)
@@ -1052,4 +1186,25 @@ bool StaticArchive::extract(QUrl url, QUrl where, QString dir)
 bool StaticArchive::isSupported(QUrl url)
 {
     return archiveTypeForUrl(url) != ArchiveType::Unknown;
+}
+
+bool StaticArchive::extractAsync(const QUrl &url, const QUrl &where, const QString &dir)
+{
+    if (m_pendingExtractions >= 16 || !url.isLocalFile() || !where.isLocalFile())
+        return false;
+    ++m_pendingExtractions;
+    auto *watcher = new QFutureWatcher<bool>(this);
+    connect(watcher, &QFutureWatcher<bool>::finished, this, [this, watcher, where]() {
+        const bool ok = watcher->result();
+        watcher->deleteLater();
+        --m_pendingExtractions;
+        Q_EMIT extractionFinished(where.toString(), ok);
+    });
+    watcher->setFuture(QtConcurrent::run([url, where, dir]() {
+        std::unique_ptr<KArchive> archive(CompressedFile::getKArchiveObject(url));
+        if (!archive || !archive->open(QIODevice::ReadOnly))
+            return false;
+        return archive->directory()->copyTo(where.toLocalFile() + QLatin1Char('/') + dir, true);
+    }));
+    return true;
 }

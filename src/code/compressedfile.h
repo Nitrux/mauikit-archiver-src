@@ -1,6 +1,8 @@
 #pragma once
 
 #include <QObject>
+#include <atomic>
+#include <memory>
 #include <QQmlEngine>
 #include <QSettings>
 #include <QVariantList>
@@ -86,7 +88,7 @@ private:
 class CompressedFile : public QObject
 {
     Q_OBJECT
-    Q_PROPERTY(QUrl url READ url WRITE setUrl NOTIFY urlChanged)
+    Q_PROPERTY(QUrl url READ url WRITE setUrlAsync NOTIFY urlChanged)
     Q_PROPERTY(CompressedFileModel *model READ model CONSTANT FINAL)
     Q_PROPERTY(QString currentPath READ currentPath NOTIFY currentPathChanged)
     Q_PROPERTY(QString fileName READ fileName NOTIFY fileNameChanged)
@@ -100,6 +102,7 @@ public:
     const KArchiveFile *getFile(const QString &path);
 
     void setUrl(const QUrl &url);
+    void setUrlAsync(const QUrl &url);
     QUrl url() const;
     bool isOpen();
 
@@ -124,9 +127,14 @@ private:
     bool addFile(const QString &url, const QString &path);
     bool extractFile(const QString &url, const QString &where);
 
+    void startPendingOpen();
+    std::shared_ptr<std::atomic_bool> m_openCancel;
+    bool m_openRunning = false;
+    bool m_openPending = false;
     KArchive *m_archive;
 
     CompressedFileModel *m_model;
+    friend class StaticArchive;
     static KArchive *getKArchiveObject(const QUrl &url);
     QHash<QString, TemporaryFile*> m_previews;
 
@@ -185,5 +193,12 @@ public:
 
 public Q_SLOTS:
     static bool isSupported(QUrl url);
-    static bool extract(QUrl url, QUrl where, QString dir);    
+    static bool extract(QUrl url, QUrl where, QString dir);
+    bool extractAsync(const QUrl &url, const QUrl &where, const QString &dir);
+
+Q_SIGNALS:
+    void extractionFinished(const QString &url, bool ok);
+
+private:
+    int m_pendingExtractions = 0;
 };

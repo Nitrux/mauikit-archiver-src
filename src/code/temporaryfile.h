@@ -11,6 +11,7 @@ public:
     explicit TemporaryFile(QObject *parent = nullptr);
 
     void setData(const QByteArray &data, const QString &fileName);
+    bool setData(QIODevice *source, const QString &fileName);
 
     QString url();
 
