@@ -19,6 +19,42 @@ msgstr ""
 "X-Crowdin-Project-ID: 269464\n"
 "X-Generator: TolkTolk\n"
 
+#: src/controls/ExtractDialog.qml:86
+msgid "Extracting archive…"
+msgstr "正在解压缩归档文件…"
+
+#: src/controls/ExtractDialog.qml:88
+msgid "This archive requires a password."
+msgstr "此归档文件需要密码。"
+
+#: src/controls/ExtractDialog.qml:101
+msgid "Extraction failed"
+msgstr "解压缩失败"
+
+#: src/controls/ExtractDialog.qml:117
+msgid "Could not start extraction."
+msgstr "无法开始解压缩。"
+
+#: src/controls/ExtractDialog.qml:126
+msgid "Extraction complete"
+msgstr "解压缩完成"
+
+#: src/controls/ExtractDialog.qml:135
+msgid "Extraction failed. Check the password and try again."
+msgstr "解压缩失败。请检查密码并重试。"
+
+#: src/controls/ExtractDialog.qml:136
+msgid "Extraction failed. Check the archive and destination. Encrypted ZIP and 7z archives require 7-Zip."
+msgstr "解压缩失败。请检查归档文件和目标位置。解压缩加密的 ZIP 和 7z 文件需要使用 7-Zip。"
+
+#: src/controls/ExtractDialog.qml:164
+msgid "Archive password"
+msgstr "归档文件密码"
+
+#: src/controls/NewArchiveDialog.qml:109
+msgid "Creating archive…"
+msgstr "正在创建归档文件…"
+
 # Machine translated by TolkTolk.
 # TolkTolk records:
 # [["1ea844ff871ed5d99d4f1fb6021932df4c0eca89bf8e8170f191e020041d5223",
@@ -465,7 +501,7 @@ msgstr "用...打开"
 # TolkTolk records:
 # [["a621ab606db2a11f63edc576a729843b8269250dc324206871d90635ac5e531c",
 # "contextual:d490bba5f9e8fd6b0f540ee89a57b0521b38565c8c6320ac0de3c7dc21566717"]]
-#: src/controls/NewArchiveDialog.qml:335
+#: src/controls/ExtractDialog.qml:163 src/controls/NewArchiveDialog.qml:348
 msgid "Password"
 msgstr "密码"
 

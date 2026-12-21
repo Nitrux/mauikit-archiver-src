@@ -15,6 +15,7 @@
 #include <QFileInfo>
 #include <QProcess>
 #include <QFutureWatcher>
+#include <QTemporaryDir>
 #include <QThread>
 #include <QtConcurrent>
 #include <memory>
@@ -1190,21 +1191,75 @@ bool StaticArchive::isSupported(QUrl url)
 
 bool StaticArchive::extractAsync(const QUrl &url, const QUrl &where, const QString &dir)
 {
+    return extractAsync(url, where, dir, {}, {});
+}
+
+bool StaticArchive::extractAsync(const QUrl &url, const QUrl &where, const QString &dir, const QString &password, QJSValue callback)
+{
     if (m_pendingExtractions >= 16 || !url.isLocalFile() || !where.isLocalFile())
         return false;
+
+    enum class Result { Success, PasswordRequired, Failed };
     ++m_pendingExtractions;
-    auto *watcher = new QFutureWatcher<bool>(this);
-    connect(watcher, &QFutureWatcher<bool>::finished, this, [this, watcher, where]() {
-        const bool ok = watcher->result();
+    auto *watcher = new QFutureWatcher<Result>(this);
+    connect(watcher, &QFutureWatcher<Result>::finished, this, [this, watcher, where, callback]() mutable {
+        const auto result = watcher->result();
         watcher->deleteLater();
         --m_pendingExtractions;
+        const bool ok = result == Result::Success;
+        if (callback.isCallable())
+            callback.call({QJSValue(ok), QJSValue(result == Result::PasswordRequired)});
         Q_EMIT extractionFinished(where.toString(), ok);
     });
-    watcher->setFuture(QtConcurrent::run([url, where, dir]() {
+    watcher->setFuture(QtConcurrent::run([url, where, dir, password]() {
+        const QString target = where.toLocalFile() + QLatin1Char('/') + dir;
+        const auto type = archiveTypeForUrl(url);
+        if (type == ArchiveType::Zip || type == ArchiveType::SevenZip)
+        {
+            const auto program = type == ArchiveType::Zip ? findSevenZipZipWriterExecutable() : findSevenZipExecutable();
+            if (!program.isEmpty())
+            {
+                QProcess process;
+                if (password.isEmpty())
+                {
+                    // Encrypted headers prompt before 7-Zip can list individual entries.
+                    process.setProcessChannelMode(QProcess::MergedChannels);
+                    process.start(program, {QStringLiteral("l"), QStringLiteral("-slt"), QStringLiteral("--"), url.toLocalFile()});
+                    process.closeWriteChannel();
+                    if (!process.waitForFinished(-1))
+                        return Result::Failed;
+                    const auto listing = process.readAllStandardOutput();
+                    if (listing.contains("\nEncrypted = +") || (process.exitCode() != 0
+                        && (listing.contains("Enter password") || listing.contains("Wrong password"))))
+                        return Result::PasswordRequired;
+                }
+                else
+                {
+                    // Keep failed attempts out of the destination and passwords out of argv.
+                    QTemporaryDir staging(QDir(where.toLocalFile()).filePath(QStringLiteral(".extract-XXXXXX")));
+                    if (!staging.isValid())
+                        return Result::Failed;
+                    process.setStandardOutputFile(QProcess::nullDevice());
+                    process.start(program, {QStringLiteral("x"), QStringLiteral("-y"), QStringLiteral("-sccUTF-8"),
+                                            QStringLiteral("-o") + staging.path(), QStringLiteral("--"), url.toLocalFile()});
+                    process.write(password.toUtf8() + '\n');
+                    process.closeWriteChannel();
+                    if (!process.waitForFinished(-1) || process.exitStatus() != QProcess::NormalExit || process.exitCode() != 0)
+                        return Result::Failed;
+                    if (!QDir().rename(staging.path(), target))
+                        return Result::Failed;
+                    staging.setAutoRemove(false);
+                    return Result::Success;
+                }
+            }
+        }
+
+        if (!password.isEmpty())
+            return Result::Failed;
         std::unique_ptr<KArchive> archive(CompressedFile::getKArchiveObject(url));
         if (!archive || !archive->open(QIODevice::ReadOnly))
-            return false;
-        return archive->directory()->copyTo(where.toLocalFile() + QLatin1Char('/') + dir, true);
+            return Result::Failed;
+        return archive->directory()->copyTo(target, true) ? Result::Success : Result::Failed;
     }));
     return true;
 }

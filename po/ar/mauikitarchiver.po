@@ -18,6 +18,46 @@ msgstr ""
 "&& n%100<=10 ? 3 : n%100>=11 ? 4 : 5;\n"
 "X-Generator: Lokalize 23.08.5\n"
 
+#: src/controls/ExtractDialog.qml:86
+msgid "Extracting archive…"
+msgstr "جارٍ استخراج الأرشيف…"
+
+#: src/controls/ExtractDialog.qml:88
+msgid "This archive requires a password."
+msgstr "يتطلب هذا الأرشيف كلمة مرور."
+
+#: src/controls/ExtractDialog.qml:101
+msgid "Extraction failed"
+msgstr "فشل الاستخراج"
+
+#: src/controls/ExtractDialog.qml:117
+msgid "Could not start extraction."
+msgstr "تعذّر بدء الاستخراج."
+
+#: src/controls/ExtractDialog.qml:126
+msgid "Extraction complete"
+msgstr "اكتمل الاستخراج"
+
+#: src/controls/ExtractDialog.qml:135
+msgid "Extraction failed. Check the password and try again."
+msgstr "فشل الاستخراج. تحقق من كلمة المرور وأعد المحاولة."
+
+#: src/controls/ExtractDialog.qml:136
+msgid "Extraction failed. Check the archive and destination. Encrypted ZIP and 7z archives require 7-Zip."
+msgstr "فشل الاستخراج. تحقق من الأرشيف والوجهة. يتطلب استخراج أرشيفات ZIP و7z المشفّرة برنامج 7-Zip."
+
+#: src/controls/ExtractDialog.qml:163 src/controls/NewArchiveDialog.qml:348
+msgid "Password"
+msgstr "كلمة المرور"
+
+#: src/controls/ExtractDialog.qml:164
+msgid "Archive password"
+msgstr "كلمة مرور الأرشيف"
+
+#: src/controls/NewArchiveDialog.qml:109
+msgid "Creating archive…"
+msgstr "جارٍ إنشاء الأرشيف…"
+
 #: src/controls/ArchivePage.qml:30
 #, kde-format
 msgid "Archive Ready"

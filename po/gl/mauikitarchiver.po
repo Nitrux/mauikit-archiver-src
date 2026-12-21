@@ -17,6 +17,46 @@ msgstr ""
 "Plural-Forms: nplurals=2; plural=n != 1;\n"
 "X-Generator: Lokalize 24.12.0\n"
 
+#: src/controls/ExtractDialog.qml:86
+msgid "Extracting archive…"
+msgstr "Extraendo o arquivo…"
+
+#: src/controls/ExtractDialog.qml:88
+msgid "This archive requires a password."
+msgstr "Este arquivo require un contrasinal."
+
+#: src/controls/ExtractDialog.qml:101
+msgid "Extraction failed"
+msgstr "Fallou a extracción"
+
+#: src/controls/ExtractDialog.qml:117
+msgid "Could not start extraction."
+msgstr "Non foi posíbel iniciar a extracción."
+
+#: src/controls/ExtractDialog.qml:126
+msgid "Extraction complete"
+msgstr "Completouse a extracción"
+
+#: src/controls/ExtractDialog.qml:135
+msgid "Extraction failed. Check the password and try again."
+msgstr "Fallou a extracción. Comprobe o contrasinal e inténteo de novo."
+
+#: src/controls/ExtractDialog.qml:136
+msgid "Extraction failed. Check the archive and destination. Encrypted ZIP and 7z archives require 7-Zip."
+msgstr "Fallou a extracción. Comprobe o arquivo e o destino. Os arquivos ZIP e 7z cifrados requiren 7-Zip."
+
+#: src/controls/ExtractDialog.qml:163 src/controls/NewArchiveDialog.qml:348
+msgid "Password"
+msgstr "Contrasinal"
+
+#: src/controls/ExtractDialog.qml:164
+msgid "Archive password"
+msgstr "Contrasinal do arquivo"
+
+#: src/controls/NewArchiveDialog.qml:109
+msgid "Creating archive…"
+msgstr "Creando o arquivo…"
+
 #: src/controls/ArchivePage.qml:30
 #, kde-format
 msgid "Archive Ready"

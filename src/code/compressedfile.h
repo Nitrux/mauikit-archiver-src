@@ -3,6 +3,7 @@
 #include <QObject>
 #include <atomic>
 #include <memory>
+#include <QJSValue>
 #include <QQmlEngine>
 #include <QSettings>
 #include <QVariantList>
@@ -195,6 +196,7 @@ public Q_SLOTS:
     static bool isSupported(QUrl url);
     static bool extract(QUrl url, QUrl where, QString dir);
     bool extractAsync(const QUrl &url, const QUrl &where, const QString &dir);
+    bool extractAsync(const QUrl &url, const QUrl &where, const QString &dir, const QString &password, QJSValue callback);
 
 Q_SIGNALS:
     void extractionFinished(const QString &url, bool ok);

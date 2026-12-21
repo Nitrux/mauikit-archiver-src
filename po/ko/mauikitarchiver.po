@@ -17,6 +17,46 @@ msgstr ""
 "Plural-Forms: nplurals=1; plural=0;\n"
 "X-Generator: Lokalize 23.08.5\n"
 
+#: src/controls/ExtractDialog.qml:86
+msgid "Extracting archive…"
+msgstr "압축 푸는 중…"
+
+#: src/controls/ExtractDialog.qml:88
+msgid "This archive requires a password."
+msgstr "이 압축 파일에는 암호가 필요합니다."
+
+#: src/controls/ExtractDialog.qml:101
+msgid "Extraction failed"
+msgstr "압축 풀기 실패"
+
+#: src/controls/ExtractDialog.qml:117
+msgid "Could not start extraction."
+msgstr "압축 풀기를 시작할 수 없습니다."
+
+#: src/controls/ExtractDialog.qml:126
+msgid "Extraction complete"
+msgstr "압축 풀기 완료"
+
+#: src/controls/ExtractDialog.qml:135
+msgid "Extraction failed. Check the password and try again."
+msgstr "압축 풀기 실패. 암호를 확인하고 다시 시도하십시오."
+
+#: src/controls/ExtractDialog.qml:136
+msgid "Extraction failed. Check the archive and destination. Encrypted ZIP and 7z archives require 7-Zip."
+msgstr "압축 풀기 실패. 압축 파일과 대상 폴더를 확인하십시오. 암호화된 ZIP 및 7z 파일의 압축을 풀려면 7-Zip이 필요합니다."
+
+#: src/controls/ExtractDialog.qml:163 src/controls/NewArchiveDialog.qml:348
+msgid "Password"
+msgstr "암호"
+
+#: src/controls/ExtractDialog.qml:164
+msgid "Archive password"
+msgstr "압축 파일 암호"
+
+#: src/controls/NewArchiveDialog.qml:109
+msgid "Creating archive…"
+msgstr "압축 파일 만드는 중…"
+
 #: src/controls/ArchivePage.qml:30
 #, kde-format
 msgid "Archive Ready"

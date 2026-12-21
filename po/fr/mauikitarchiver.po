@@ -14,6 +14,42 @@ msgstr ""
 "Plural-Forms: nplurals=2; plural=(n > 1);\n"
 "X-Generator: TolkTolk\n"
 
+#: src/controls/ExtractDialog.qml:86
+msgid "Extracting archive…"
+msgstr "Extraction de l’archive…"
+
+#: src/controls/ExtractDialog.qml:88
+msgid "This archive requires a password."
+msgstr "Cette archive nécessite un mot de passe."
+
+#: src/controls/ExtractDialog.qml:101
+msgid "Extraction failed"
+msgstr "Échec de l’extraction"
+
+#: src/controls/ExtractDialog.qml:117
+msgid "Could not start extraction."
+msgstr "Impossible de lancer l’extraction."
+
+#: src/controls/ExtractDialog.qml:126
+msgid "Extraction complete"
+msgstr "Extraction terminée"
+
+#: src/controls/ExtractDialog.qml:135
+msgid "Extraction failed. Check the password and try again."
+msgstr "Échec de l’extraction. Vérifiez le mot de passe et réessayez."
+
+#: src/controls/ExtractDialog.qml:136
+msgid "Extraction failed. Check the archive and destination. Encrypted ZIP and 7z archives require 7-Zip."
+msgstr "Échec de l’extraction. Vérifiez l’archive et la destination. Les archives ZIP et 7z chiffrées nécessitent 7-Zip."
+
+#: src/controls/ExtractDialog.qml:164
+msgid "Archive password"
+msgstr "Mot de passe de l’archive"
+
+#: src/controls/NewArchiveDialog.qml:109
+msgid "Creating archive…"
+msgstr "Création de l’archive…"
+
 # Machine translated by TolkTolk.
 # TolkTolk records:
 # [["1ea844ff871ed5d99d4f1fb6021932df4c0eca89bf8e8170f191e020041d5223",
@@ -389,7 +425,7 @@ msgstr "Ouvrir avec"
 # TolkTolk records:
 # [["ff9c8b8c0677c3d05a018508b29783af6de561164b9f8ecd64a6cdbdcf3e48f5",
 # "contextual:34ab948d347b1eb32afc5c1845bb37701740b77e98330340e6337f38daccf3b1"]]
-#: src/controls/NewArchiveDialog.qml:335
+#: src/controls/ExtractDialog.qml:163 src/controls/NewArchiveDialog.qml:348
 msgid "Password"
 msgstr "Mot de passe"
 

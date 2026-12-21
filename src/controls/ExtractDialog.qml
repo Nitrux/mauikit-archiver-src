@@ -57,16 +57,36 @@ Maui.InputDialog
 
     textEntry.visible: false
 
+    property bool extracting: false
+    property bool passwordRequired: false
+    property string extractionError: ""
+
+    standardButtons: Dialog.Apply | Dialog.Cancel
+    Binding
+    {
+        target: control
+        property: "closePolicy"
+        when: control.extracting
+        value: Popup.NoAutoClose
+    }
+    header.enabled: !control.extracting
+    footer.enabled: !control.extracting
+    contentItem.enabled: !control.extracting
+
     title: i18n("Extract")
     Component.onCompleted:
     {
-        const extractButton = standardButton(Dialog.Ok)
+        const extractButton = standardButton(Dialog.Apply)
         extractButton.text = i18n("Extract")
         extractButton.enabled = Qt.binding(() => _directoryNameField.text.trim().length > 0
+            && (!control.passwordRequired || _passwordField.text.length > 0)
             && !control.dirExists && control.destinationPath.length > 0
             && FB.FM.fileExists(control.destinationPath))
     }
-    message: i18n("Extract this archive into a new folder.")
+    message: control.extracting ? i18n("Extracting archive…")
+        : control.extractionError.length ? control.extractionError
+        : control.passwordRequired ? i18n("This archive requires a password.")
+        : i18n("Extract this archive into a new folder.")
 
     onOpened:
     {
@@ -75,15 +95,75 @@ Maui.InputDialog
         _directoryNameField.selectAll()
     }
 
-    onAccepted:
+    onExtractionErrorChanged:
+    {
+        if (control.extractionError.length > 0)
+            Maui.App.rootComponent.notify("dialog-error", i18n("Extraction failed"), control.extractionError)
+    }
+
+    onApplied:
     {
         const directoryName = _directoryNameField.text.trim()
 
         if(!control.validate(directoryName))
             return
 
-        Arc.StaticArchive.extractAsync(control.fileUrl, control.ensureDirectoryUrl(control.destination), directoryName)
-        close()
+        control.extracting = true
+        control.extractionError = ""
+        if (!Arc.StaticArchive.extractAsync(control.fileUrl, control.ensureDirectoryUrl(control.destination),
+                                           directoryName, _passwordField.text, control.extractionFinished))
+        {
+            control.extracting = false
+            control.extractionError = i18n("Could not start extraction.")
+        }
+    }
+
+    function extractionFinished(ok, needsPassword)
+    {
+        control.extracting = false
+        if (ok)
+        {
+            Maui.App.rootComponent.notify("archive-extract", i18n("Extraction complete"), control.displayPath(control.targetDirectoryPath))
+            control.accept()
+            return
+        }
+
+        if (needsPassword)
+            control.passwordRequired = true
+        else
+            control.extractionError = control.passwordRequired
+                ? i18n("Extraction failed. Check the password and try again.")
+                : i18n("Extraction failed. Check the archive and destination. Encrypted ZIP and 7z archives require 7-Zip.")
+
+        if (control.passwordRequired)
+        {
+            _passwordField.clear()
+            _passwordField.forceActiveFocus()
+        }
+    }
+
+    onClosed:
+    {
+        _passwordField.clear()
+        control.passwordRequired = false
+        control.extractionError = ""
+    }
+
+    Maui.ProgressIndicator
+    {
+        Layout.fillWidth: true
+        visible: control.extracting
+    }
+
+    Maui.PasswordField
+    {
+        id: _passwordField
+        Layout.fillWidth: true
+        visible: control.passwordRequired
+        Maui.Controls.title: i18n("Password")
+        placeholderText: i18n("Archive password")
+        passwordMaskDelay: 0
+        inputMethodHints: Qt.ImhHiddenText | Qt.ImhSensitiveData | Qt.ImhNoPredictiveText | Qt.ImhNoAutoUppercase
     }
 
     onRejected: close()

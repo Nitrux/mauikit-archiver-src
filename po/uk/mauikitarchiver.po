@@ -18,6 +18,46 @@ msgstr ""
 "%10>=2 && n%10<=4 && (n%100<10 || n%100>=20) ? 1 : 2;\n"
 "X-Generator: Lokalize 23.04.3\n"
 
+#: src/controls/ExtractDialog.qml:86
+msgid "Extracting archive…"
+msgstr "Видобування архіву…"
+
+#: src/controls/ExtractDialog.qml:88
+msgid "This archive requires a password."
+msgstr "Для цього архіву потрібен пароль."
+
+#: src/controls/ExtractDialog.qml:101
+msgid "Extraction failed"
+msgstr "Не вдалося видобути архів"
+
+#: src/controls/ExtractDialog.qml:117
+msgid "Could not start extraction."
+msgstr "Не вдалося розпочати видобування."
+
+#: src/controls/ExtractDialog.qml:126
+msgid "Extraction complete"
+msgstr "Видобування завершено"
+
+#: src/controls/ExtractDialog.qml:135
+msgid "Extraction failed. Check the password and try again."
+msgstr "Не вдалося видобути архів. Перевірте пароль і повторіть спробу."
+
+#: src/controls/ExtractDialog.qml:136
+msgid "Extraction failed. Check the archive and destination. Encrypted ZIP and 7z archives require 7-Zip."
+msgstr "Не вдалося видобути архів. Перевірте архів і теку призначення. Для видобування зашифрованих архівів ZIP і 7z потрібна програма 7-Zip."
+
+#: src/controls/ExtractDialog.qml:163 src/controls/NewArchiveDialog.qml:348
+msgid "Password"
+msgstr "Пароль"
+
+#: src/controls/ExtractDialog.qml:164
+msgid "Archive password"
+msgstr "Пароль архіву"
+
+#: src/controls/NewArchiveDialog.qml:109
+msgid "Creating archive…"
+msgstr "Створення архіву…"
+
 #: src/controls/ArchivePage.qml:30
 #, kde-format
 msgid "Archive Ready"

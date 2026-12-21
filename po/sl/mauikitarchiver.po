@@ -18,6 +18,46 @@ msgstr ""
 "%100==4 ? 3 : 0);\n"
 "X-Generator: Lokalize 24.12.0\n"
 
+#: src/controls/ExtractDialog.qml:86
+msgid "Extracting archive…"
+msgstr "Razširjanje arhiva…"
+
+#: src/controls/ExtractDialog.qml:88
+msgid "This archive requires a password."
+msgstr "Ta arhiv zahteva geslo."
+
+#: src/controls/ExtractDialog.qml:101
+msgid "Extraction failed"
+msgstr "Razširjanje ni uspelo"
+
+#: src/controls/ExtractDialog.qml:117
+msgid "Could not start extraction."
+msgstr "Razširjanja ni bilo mogoče začeti."
+
+#: src/controls/ExtractDialog.qml:126
+msgid "Extraction complete"
+msgstr "Razširjanje končano"
+
+#: src/controls/ExtractDialog.qml:135
+msgid "Extraction failed. Check the password and try again."
+msgstr "Razširjanje ni uspelo. Preverite geslo in poskusite znova."
+
+#: src/controls/ExtractDialog.qml:136
+msgid "Extraction failed. Check the archive and destination. Encrypted ZIP and 7z archives require 7-Zip."
+msgstr "Razširjanje ni uspelo. Preverite arhiv in ciljno mapo. Za šifrirane arhive ZIP in 7z potrebujete 7-Zip."
+
+#: src/controls/ExtractDialog.qml:163 src/controls/NewArchiveDialog.qml:348
+msgid "Password"
+msgstr "Geslo"
+
+#: src/controls/ExtractDialog.qml:164
+msgid "Archive password"
+msgstr "Geslo arhiva"
+
+#: src/controls/NewArchiveDialog.qml:109
+msgid "Creating archive…"
+msgstr "Ustvarjanje arhiva…"
+
 #: src/controls/ArchivePage.qml:30
 #, kde-format
 msgid "Archive Ready"

@@ -19,6 +19,46 @@ msgstr ""
 "Plural-Forms: nplurals=2; plural=(n>2);\n"
 "X-Generator: Lokalize 24.08.2\n"
 
+#: src/controls/ExtractDialog.qml:86
+msgid "Extracting archive…"
+msgstr "सङ्ग्रहस्य निष्कर्षणं प्रचलति…"
+
+#: src/controls/ExtractDialog.qml:88
+msgid "This archive requires a password."
+msgstr "अस्य सङ्ग्रहस्य कृते गुप्तशब्दः आवश्यकः।"
+
+#: src/controls/ExtractDialog.qml:101
+msgid "Extraction failed"
+msgstr "निष्कर्षणं विफलम्"
+
+#: src/controls/ExtractDialog.qml:117
+msgid "Could not start extraction."
+msgstr "निष्कर्षणम् आरब्धुं न शक्यते।"
+
+#: src/controls/ExtractDialog.qml:126
+msgid "Extraction complete"
+msgstr "निष्कर्षणं सम्पन्नम्"
+
+#: src/controls/ExtractDialog.qml:135
+msgid "Extraction failed. Check the password and try again."
+msgstr "निष्कर्षणं विफलम्। गुप्तशब्दं परीक्ष्य पुनः प्रयतध्वम्।"
+
+#: src/controls/ExtractDialog.qml:136
+msgid "Extraction failed. Check the archive and destination. Encrypted ZIP and 7z archives require 7-Zip."
+msgstr "निष्कर्षणं विफलम्। सङ्ग्रहं गन्तव्यं च परीक्षध्वम्। कूटलेखितानां ZIP तथा 7z सङ्ग्रहाणां निष्कर्षणाय 7-Zip आवश्यकम्।"
+
+#: src/controls/ExtractDialog.qml:163 src/controls/NewArchiveDialog.qml:348
+msgid "Password"
+msgstr "गुप्तशब्दः"
+
+#: src/controls/ExtractDialog.qml:164
+msgid "Archive password"
+msgstr "सङ्ग्रहस्य गुप्तशब्दः"
+
+#: src/controls/NewArchiveDialog.qml:109
+msgid "Creating archive…"
+msgstr "सङ्ग्रहस्य निर्माणं प्रचलति…"
+
 #: src/controls/ArchivePage.qml:30
 #, kde-format
 msgid "Archive Ready"

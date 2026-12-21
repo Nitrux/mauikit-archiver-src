@@ -17,6 +17,42 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=INTEGER; plural=EXPRESSION;\n"
 
+#: src/controls/ExtractDialog.qml:86
+msgid "Extracting archive…"
+msgstr ""
+
+#: src/controls/ExtractDialog.qml:88
+msgid "This archive requires a password."
+msgstr ""
+
+#: src/controls/ExtractDialog.qml:101
+msgid "Extraction failed"
+msgstr ""
+
+#: src/controls/ExtractDialog.qml:117
+msgid "Could not start extraction."
+msgstr ""
+
+#: src/controls/ExtractDialog.qml:126
+msgid "Extraction complete"
+msgstr ""
+
+#: src/controls/ExtractDialog.qml:135
+msgid "Extraction failed. Check the password and try again."
+msgstr ""
+
+#: src/controls/ExtractDialog.qml:136
+msgid "Extraction failed. Check the archive and destination. Encrypted ZIP and 7z archives require 7-Zip."
+msgstr ""
+
+#: src/controls/ExtractDialog.qml:164
+msgid "Archive password"
+msgstr ""
+
+#: src/controls/NewArchiveDialog.qml:109
+msgid "Creating archive…"
+msgstr ""
+
 #: src/code/compressedfile.cpp:168
 msgid "7ZIP"
 msgstr ""
@@ -239,7 +275,7 @@ msgstr ""
 msgid "Open with"
 msgstr ""
 
-#: src/controls/NewArchiveDialog.qml:335
+#: src/controls/ExtractDialog.qml:163 src/controls/NewArchiveDialog.qml:348
 msgid "Password"
 msgstr ""
 

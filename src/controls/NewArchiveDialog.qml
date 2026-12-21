@@ -103,11 +103,24 @@ Maui.InfoDialog
         text: i18n("OK")
     }
 
+    Maui.InfoDialog
+    {
+        id: _progressDialog
+        title: i18n("Creating archive…")
+        width: parent ? Math.min(implicitWidth, parent.width - leftMargin - rightMargin) : implicitWidth
+
+        Maui.ProgressIndicator
+        {
+            Layout.fillWidth: true
+        }
+    }
+
     Arc.Compressor
     {
         id: _compressor
         onCompressionFinished: (url, ok) =>
                                {
+                                   _progressDialog.close()
                                    if(ok)
                                    {
                                        control.clear()
@@ -508,6 +521,8 @@ Maui.InfoDialog
     function compress()
     {
         const password = _passwordSwitch.checked ? _passwordField.text : ""
+        _progressDialog.message = _archiveNameField.text + control.currentExtension
+        _progressDialog.open()
         _compressor.compressWithOptionsAsync(control.urls, control.destinationUrl, _archiveNameField.text, control.currentAlgorithm, control.compressionLevel, password)
     }
 
