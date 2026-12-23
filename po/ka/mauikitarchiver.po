@@ -250,3 +250,7 @@ msgstr "ფაილი უკვე არსებობს. სცადე�
 #, kde-format
 msgid "Looks good"
 msgstr "არა უჭირს"
+
+#: src/controls/ArchivePage.qml:54
+msgid "Extraction completed."
+msgstr "ამოღება დასრულდა."

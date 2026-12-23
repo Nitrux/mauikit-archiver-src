@@ -251,3 +251,7 @@ msgstr "El fitxer ja existix. Proveu-ho amb un altre nom."
 #, kde-format
 msgid "Looks good"
 msgstr "Pareix correcte"
+
+#: src/controls/ArchivePage.qml:54
+msgid "Extraction completed."
+msgstr "S’ha completat l’extracció."

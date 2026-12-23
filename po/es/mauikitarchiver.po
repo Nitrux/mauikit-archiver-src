@@ -605,3 +605,7 @@ msgstr "Zstandard"
 #, kde-format
 #~ msgid "Looks good"
 #~ msgstr "Parece correcto"
+
+#: src/controls/ArchivePage.qml:54
+msgid "Extraction completed."
+msgstr "Extracción completada."

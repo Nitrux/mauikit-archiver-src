@@ -81,7 +81,7 @@ msgstr ""
 #: src/controls/ArchivePage.qml:41
 #, kde-format
 msgid "Extraction Ready"
-msgstr ""
+msgstr "Eastóscadh críochnaithe"
 
 #: src/controls/ArchivePage.qml:41
 #, kde-format
@@ -108,7 +108,7 @@ msgstr ""
 #: src/controls/ArchivePage.qml:85
 #, kde-format
 msgid "Extract to..."
-msgstr ""
+msgstr "Eastósc go..."
 
 #: src/controls/ArchivePage.qml:120
 #, kde-format
@@ -248,3 +248,7 @@ msgstr ""
 #, kde-format
 msgid "Looks good"
 msgstr ""
+
+#: src/controls/ArchivePage.qml:54
+msgid "Extraction completed."
+msgstr "Tá an t-eastóscadh críochnaithe."

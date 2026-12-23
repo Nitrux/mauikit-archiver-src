@@ -248,3 +248,7 @@ msgstr "O ficheiro xa existe. Probe con outro nome."
 #, kde-format
 msgid "Looks good"
 msgstr "Parece válido"
+
+#: src/controls/ArchivePage.qml:54
+msgid "Extraction completed."
+msgstr "Rematou a extracción."

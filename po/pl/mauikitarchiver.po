@@ -251,3 +251,7 @@ msgstr "Plik już istnieje. Spróbuj innej nazwy."
 #, kde-format
 msgid "Looks good"
 msgstr "Wygląda to dobrze"
+
+#: src/controls/ArchivePage.qml:54
+msgid "Extraction completed."
+msgstr "Ukończono wypakowywanie."

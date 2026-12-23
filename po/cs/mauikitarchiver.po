@@ -80,7 +80,7 @@ msgstr ""
 #: src/controls/ArchivePage.qml:41
 #, kde-format
 msgid "Extraction Ready"
-msgstr ""
+msgstr "Rozbalení dokončeno"
 
 #: src/controls/ArchivePage.qml:41
 #, kde-format
@@ -248,3 +248,7 @@ msgstr ""
 #, kde-format
 msgid "Looks good"
 msgstr "Vypadá to dobře"
+
+#: src/controls/ArchivePage.qml:54
+msgid "Extraction completed."
+msgstr "Rozbalení bylo dokončeno."

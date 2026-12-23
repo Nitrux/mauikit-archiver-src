@@ -251,3 +251,7 @@ msgstr "Datne jau pastāv. Mēģiniet ar citu nosaukumu."
 #, kde-format
 msgid "Looks good"
 msgstr "Viss izskatās kārtībā"
+
+#: src/controls/ArchivePage.qml:54
+msgid "Extraction completed."
+msgstr "Atarhivēšana pabeigta."

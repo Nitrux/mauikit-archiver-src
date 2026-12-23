@@ -35,15 +35,16 @@ Maui.Page
     Arc.CompressedFile
     {
         id: _manager
+        onCurrentPathChanged: _search.clear()
 
         onCompressionFinished: (url, ok) =>
         {
             if(ok)
             {
-                Maui.App.rootComponent.notify("dialog-warning", i18n("Archive Ready"), i18n("The new file is now ready."))
+                Maui.App.rootComponent.notify("dialog-warning", i18nd("mauikitarchiver", "Archive Ready"), i18nd("mauikitarchiver", "The new file is now ready."))
             }else
             {
-                Maui.App.rootComponent.notify("dialog-error", i18n("Failed"), i18n("The archive could not be created."))
+                Maui.App.rootComponent.notify("dialog-error", i18nd("mauikitarchiver", "Failed"), i18nd("mauikitarchiver", "The archive could not be created."))
             }
         }
 
@@ -51,34 +52,29 @@ Maui.Page
         {
             if(ok)
             {
-                Maui.App.rootComponent.notify("dialog-warning", i18n("Extraction Ready"), i18n("The archive contents have been extracted."))
+                Maui.App.rootComponent.notify("dialog-warning", i18nd("mauikitarchiver", "Extraction Ready"), i18nd("mauikitarchiver", "Extraction completed."))
             }else
             {
-                Maui.App.rootComponent.notify("dialog-error", i18n("Failed"), i18n("The extraction has failed."))
+                Maui.App.rootComponent.notify("dialog-error", i18nd("mauikitarchiver", "Failed"), i18nd("mauikitarchiver", "The extraction has failed."))
             }
         }
     }
 
     headBar.middleContent: Maui.SearchField
     {
+        id: _search
         Layout.maximumWidth: 500
         Layout.fillWidth: true
         Layout.alignment: Qt.AlignCenter
-        enabled: _manager.model.count > 1
+        enabled: _manager.opened
 
-        placeholderText: i18np("Search", "Search %1 files", _manager.model.count );
-        onAccepted:
-        {
-            if(text.includes(","))
-            {
+        placeholderText: i18ndp("mauikitarchiver", "Search", "Search %1 files", _manager.model.count );
+        onTextChanged: {
+            if (text.length)
                 _archiveModel.filters = text.split(",")
-            }else
-            {
-                _archiveModel.filter = text
-            }
+            else
+                _archiveModel.clearFilters()
         }
-
-        onCleared: _archiveModel.clearFilters()
     }
 
     headBar.leftContent: [
@@ -86,22 +82,32 @@ Maui.Page
         Maui.ToolButtonMenu
         {
             icon.name:  "archive-extract"
+            icon.width: Maui.Style.iconSizes.small
+            icon.height: Maui.Style.iconSizes.small
+            layer.enabled: true
+            layer.smooth: false
             enabled: _manager.opened
 
             MenuItem
             {
-                text: i18n("Extract")
+                text: i18nd("mauikitarchiver", "Extract")
+                onTriggered: control.extractArchive(FM.FM.parentDir(control.url))
             }
 
             MenuItem
             {
-                text: i18n("Extract to...")
+                text: i18nd("mauikitarchiver", "Extract to...")
+                onTriggered: control.chooseDestination("")
             }
         },
 
         ToolButton
         {
             icon.name: "archive-insert"
+            icon.width: Maui.Style.iconSizes.small
+            icon.height: Maui.Style.iconSizes.small
+            layer.enabled: true
+            layer.smooth: false
             enabled: _manager.opened
             onClicked: control.insertFiles()
         }
@@ -112,6 +118,10 @@ Maui.Page
         ToolButton
         {
             icon.name: "go-up"
+            icon.width: Maui.Style.iconSizes.small
+            icon.height: Maui.Style.iconSizes.small
+            layer.enabled: true
+            layer.smooth: false
             onClicked: _manager.goUp()
             enabled: _manager.canGoUp
         },
@@ -119,18 +129,26 @@ Maui.Page
         ToolButton
         {
             icon.name: "folder-root"
+            icon.width: Maui.Style.iconSizes.small
+            icon.height: Maui.Style.iconSizes.small
+            layer.enabled: true
+            layer.smooth: false
             onClicked: _manager.goToRoot()
-            enabled: _manager.opened
+            enabled: _manager.canGoUp
         },
 
         Maui.ToolButtonMenu
         {
             icon.name: "view-sort"
+            icon.width: Maui.Style.iconSizes.small
+            icon.height: Maui.Style.iconSizes.small
+            layer.enabled: true
+            layer.smooth: false
 
             MenuItem
             {
                 autoExclusive: true
-                text: i18n("Name")
+                text: i18nd("mauikitarchiver", "Name")
                 checkable: true
                 checked : _archiveModel.sort === "label"
                 onTriggered: _archiveModel.sort = "label"
@@ -139,7 +157,7 @@ Maui.Page
             MenuItem
             {
                 autoExclusive: true
-                text: i18n("Date")
+                text: i18nd("mauikitarchiver", "Date")
                 checkable: true
                 checked : _archiveModel.sort === "date"
                 onTriggered: _archiveModel.sort = "date"
@@ -148,7 +166,7 @@ Maui.Page
             MenuItem
             {
                 autoExclusive: true
-                text: i18n("Size")
+                text: i18nd("mauikitarchiver", "Size")
                 checkable: true
                 checked : _archiveModel.sort === "size"
                 onTriggered: _archiveModel.sort = "size"
@@ -164,17 +182,20 @@ Maui.Page
         {
             id: _archiveModel
             sort: "label"
-            sortOrder: Qt.AscendingOrder
+            // BaseModel only starts sorting when the order changes.
+            sortOrder: Qt.DescendingOrder
+            Component.onCompleted: sortOrder = Qt.AscendingOrder
             recursiveFilteringEnabled: true
             sortCaseSensitivity: Qt.CaseInsensitive
+            filterRole: "label"
             filterCaseSensitivity: Qt.CaseInsensitive
             list: _manager.model
         }
 
         holder.visible: _browser.count === 0
         holder.emoji: "archive-insert"
-        holder.title: i18n("Compress")
-        holder.body: i18n("Drop files in here to compress them.")
+        holder.title: i18nd("mauikitarchiver", "Compress")
+        holder.body: i18nd("mauikitarchiver", "Drop files in here to compress them.")
 
         delegate: Maui.ListBrowserDelegate
         {
@@ -188,11 +209,11 @@ Maui.Page
 
             onClicked:
             {
+                _browser.currentIndex = index
+
                 if(Maui.Handy.singleClick)
                 {
-                    _browser.currentIndex = index
-
-                    itemClicked(index, _browser.model.get(index))
+                    control.itemClicked(index, _browser.model.get(index))
                 }
 
             }
@@ -223,27 +244,15 @@ Maui.Page
 
             MenuItem
             {
-                text: i18n("Preview")
-                icon.name: "quickopen"
-                // onTriggered: root.previewFile(_menu.item.path)
+                text: i18nd("mauikitarchiver", "Extract to...")
+                icon.name: "archive-extract"
+                enabled: !!_menu.item && _menu.item.isdir !== "true"
+                onTriggered: control.openItem(_menu.item)
             }
 
             MenuItem
             {
-                text: i18n("Open")
-                icon.name: "document-open"
-            }
-
-            MenuItem
-            {
-                text: i18n("Open with")
-            }
-
-            MenuSeparator{}
-
-            MenuItem
-            {
-                text: i18n("Delete")
+                text: i18nd("mauikitarchiver", "Delete")
                 icon.name: "entry-delete"
             }
         }
@@ -265,8 +274,8 @@ Maui.Page
         {
             anchors.fill: parent
             visible: true
-            title: i18n("Add here")
-            body: i18n("Drop files in here to add them to the archive.")
+            title: i18nd("mauikitarchiver", "Add here")
+            body: i18nd("mauikitarchiver", "Drop files in here to add them to the archive.")
             emoji: "archive-insert"
         }
     }
@@ -287,26 +296,66 @@ Maui.Page
         }
     }
 
+    FM.FileDialog
+    {
+        id: _destination
+        property string entryPath
+        mode: FM.FileDialog.Open
+        singleSelection: true
+        browser.settings.onlyDirs: true
+        onFinished: (urls) => {
+            if (!urls.length)
+                return
+            if (entryPath.length)
+                _manager.extractFile(entryPath, urls[0])
+            else
+                control.extractArchive(urls[0])
+        }
+    }
+
     function openItem(item)
     {
         if(item.isdir === "true")
         {
             _manager.openDir(item.path)
+        } else {
+            control.chooseDestination(item.path)
         }
+    }
+
+    function chooseDestination(entryPath)
+    {
+        _destination.entryPath = entryPath
+        _destination.currentPath = FM.FM.parentDir(control.url)
+        _destination.open()
+    }
+
+    Arc.ExtractDialog
+    {
+        id: _extractDialog
+        fileUrl: control.url
+    }
+
+    function extractArchive(destination)
+    {
+        _extractDialog.destination = destination
+        _extractDialog.open()
     }
 
     function insertFiles()
     {
-        _dialogLoader.sourceComponent = _fileDialogComponent
-        dialog.mode = FM.FileDialog.Open
-        dialog.browser.settings.filterType = FM.FMList.NONE
-        dialog.callback = (paths) => {
+        _insertDialog.open()
+    }
 
-            _manager.addFiles(paths, _manager.currentPath);
-
+    FM.FileDialog
+    {
+        id: _insertDialog
+        mode: FM.FileDialog.Open
+        browser.settings.filterType: FM.FMList.NONE
+        onFinished: (paths) => {
+            if (selectionBar.count && paths.length && !_manager.addFiles(paths, _manager.currentPath))
+                Maui.App.rootComponent.notify("dialog-error", i18nd("mauikitarchiver", "Failed"), _manager.fileName)
         }
-
-        dialog.open()
     }
 
     function create(files, path, name, type)

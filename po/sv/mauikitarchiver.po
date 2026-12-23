@@ -249,3 +249,7 @@ msgstr "Filen finns redan. Försök med ett annat namn."
 #, kde-format
 msgid "Looks good"
 msgstr "Ser bra ut"
+
+#: src/controls/ArchivePage.qml:54
+msgid "Extraction completed."
+msgstr "Uppackningen är klar."

@@ -126,7 +126,6 @@ private:
     bool m_opened = false;
 
     bool addFile(const QString &url, const QString &path);
-    bool extractFile(const QString &url, const QString &where);
 
     void startPendingOpen();
     std::shared_ptr<std::atomic_bool> m_openCancel;
@@ -152,6 +151,7 @@ public Q_SLOTS:
 
     bool addFiles(const QStringList &urls, const QString &path);
 
+    void extractFile(const QString &path, const QUrl &where);
     bool extractFiles(const QStringList &urls, const QString &where);
     bool compress(const QStringList &files, const QUrl &where, const QString &fileName, const int &compressTypeSelected);
 

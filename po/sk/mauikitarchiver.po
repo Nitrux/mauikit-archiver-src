@@ -251,3 +251,7 @@ msgstr "Súbor už existuje. Skúste iný názov."
 #, kde-format
 msgid "Looks good"
 msgstr "Vyzerá dobre"
+
+#: src/controls/ArchivePage.qml:54
+msgid "Extraction completed."
+msgstr "Rozbalenie bolo dokončené."

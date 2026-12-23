@@ -641,3 +641,7 @@ msgstr "ZIP"
 #: src/code/compressedfile.cpp:161
 msgid "Zstandard"
 msgstr "Zstandard"
+
+#: src/controls/ArchivePage.qml:54
+msgid "Extraction completed."
+msgstr "解压完成。"

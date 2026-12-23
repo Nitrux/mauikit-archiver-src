@@ -246,3 +246,7 @@ msgstr "파일이 이미 존재합니다. 다른 이름을 입력하십시오."
 #, kde-format
 msgid "Looks good"
 msgstr "좋습니다"
+
+#: src/controls/ArchivePage.qml:54
+msgid "Extraction completed."
+msgstr "압축 풀기가 완료되었습니다."

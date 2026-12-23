@@ -249,3 +249,7 @@ msgstr "Dosya halihazırda var. Başka bir ad deneyin."
 #, kde-format
 msgid "Looks good"
 msgstr "İyi görünüyor"
+
+#: src/controls/ArchivePage.qml:54
+msgid "Extraction completed."
+msgstr "Çıkarma tamamlandı."

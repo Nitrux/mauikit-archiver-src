@@ -254,3 +254,7 @@ msgstr "Файл вже існує. Спробуйте іншу назву."
 #, kde-format
 msgid "Looks good"
 msgstr "Усе добре"
+
+#: src/controls/ArchivePage.qml:54
+msgid "Extraction completed."
+msgstr "Видобування завершено."

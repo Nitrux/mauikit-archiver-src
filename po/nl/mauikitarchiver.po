@@ -249,3 +249,7 @@ msgstr "Bestand bestaat al. Probeer een andere naam."
 #, kde-format
 msgid "Looks good"
 msgstr "Ziet er goed uit."
+
+#: src/controls/ArchivePage.qml:54
+msgid "Extraction completed."
+msgstr "Uitpakken voltooid."

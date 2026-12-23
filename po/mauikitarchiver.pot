@@ -348,3 +348,7 @@ msgstr ""
 #: src/code/compressedfile.cpp:161
 msgid "Zstandard"
 msgstr ""
+
+#: src/controls/ArchivePage.qml:54
+msgid "Extraction completed."
+msgstr ""

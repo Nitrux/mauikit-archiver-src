@@ -256,3 +256,7 @@ msgstr "الملف موجود مسبقاً. حاول باسم آخر."
 #, kde-format
 msgid "Looks good"
 msgstr "يبدو جيدًا"
+
+#: src/controls/ArchivePage.qml:54
+msgid "Extraction completed."
+msgstr "اكتمل الاستخراج."

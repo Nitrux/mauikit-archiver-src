@@ -252,3 +252,7 @@ msgstr "הקובץ כבר קיים. נא לנסות שם אחר."
 #, kde-format
 msgid "Looks good"
 msgstr "נראה בסדר"
+
+#: src/controls/ArchivePage.qml:54
+msgid "Extraction completed."
+msgstr "החילוץ הושלם."

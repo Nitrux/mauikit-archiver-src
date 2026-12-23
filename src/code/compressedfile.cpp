@@ -16,6 +16,7 @@
 #include <QProcess>
 #include <QFutureWatcher>
 #include <QTemporaryDir>
+#include <QTemporaryFile>
 #include <QThread>
 #include <QtConcurrent>
 #include <memory>
@@ -354,7 +355,8 @@ void CompressedFile::openDir(const QString &path)
                 for(const auto &file : subDir->entries())
                 {
                     const auto e = subDir->entry(file);
-                    list << FMH::MODEL{{FMH::MODEL_KEY::IS_DIR, e->isDirectory() ? "true" : "false"}, {FMH::MODEL_KEY::LABEL, e->name()}, {FMH::MODEL_KEY::ICON, e->isDirectory() ? "folder" : FMStatic::getIconName(e->name())}, {FMH::MODEL_KEY::DATE, e->date().toString()}, {FMH::MODEL_KEY::PATH, QString(path+"%1/").arg(e->name())}, {FMH::MODEL_KEY::USER, e->user()}};
+                    list << FMH::MODEL{{FMH::MODEL_KEY::IS_DIR, e->isDirectory() ? "true" : "false"}, {FMH::MODEL_KEY::LABEL, e->name()}, {FMH::MODEL_KEY::ICON, e->isDirectory() ? "folder" : FMStatic::getIconName(e->name())}, {FMH::MODEL_KEY::DATE, e->date().toString()},
+                    {FMH::MODEL_KEY::SIZE, QString::number(e->isDirectory() ? 0 : static_cast<const KArchiveFile *>(e)->size())}, {FMH::MODEL_KEY::PATH, path + e->name() + (e->isDirectory() ? QStringLiteral("/") : QString())}, {FMH::MODEL_KEY::USER, e->user()}};
 
                 }
 
@@ -366,7 +368,8 @@ void CompressedFile::openDir(const QString &path)
 
 void CompressedFile::goUp()
 {
-    this->openDir(QUrl(m_currentPath).resolved(QUrl("..")).toString());
+    if (m_canGoUp)
+        openDir(m_currentPath.left(m_currentPath.lastIndexOf('/', -2) + 1));
 }
 
 void CompressedFile::goToRoot()
@@ -446,23 +449,30 @@ bool CompressedFile::addFiles(const QStringList &urls, const QString &path)
         return false;
     }
 
-    bool success = false;
+    bool success = true;
     qDeleteAll(m_previews);
     m_previews.clear();
 
     m_archive->close();
-    m_archive->open(QIODevice::ReadWrite);
-
-    for(const auto &url : urls)
+    if (!m_archive->open(QIODevice::ReadWrite))
     {
-        success = addFile(url, path);
+        open();
+        return false;
     }
 
-    m_archive->close();
-    m_archive->open(QIODevice::ReadOnly);
+    const QString directory = path.startsWith('/') ? path.mid(1) : path;
+    for (const auto &url : urls)
+    {
+        if (!addFile(url, directory))
+            success = false;
+    }
+
+    if (!m_archive->close())
+        success = false;
+    open();
     refresh();
 
-    return success;
+    return success && m_opened;
 }
 
 bool CompressedFile::addFile(const QString &url, const QString &path)
@@ -470,7 +480,7 @@ bool CompressedFile::addFile(const QString &url, const QString &path)
     auto localUrl = QUrl(url).toLocalFile();
     QFileInfo file(localUrl);
 
-    if(!file.exists())
+    if (!file.exists() || file == QFileInfo(m_url.toLocalFile()))
     {
         return false;
     }
@@ -511,11 +521,55 @@ bool CompressedFile::compress(const QStringList &files, const QUrl &where, const
     return compressor->compress(files, where, fileName, compressTypeSelected);
 }
 
-bool CompressedFile::extractFile(const QString &url, const QString &where)
+void CompressedFile::extractFile(const QString &path, const QUrl &where)
 {
-    Q_UNUSED(url);
-    Q_UNUSED(where);
-    return false;
+    auto *watcher = new QFutureWatcher<bool>(this);
+    connect(watcher, &QFutureWatcher<bool>::finished, this, [this, watcher, path]() {
+        const bool ok = watcher->result();
+        watcher->deleteLater();
+        Q_EMIT extractionFinished(path, ok);
+    });
+
+    watcher->setFuture(QtConcurrent::run([url = m_url, path, where]() {
+        if (!where.isLocalFile() || !QFileInfo(where.toLocalFile()).isDir())
+            return false;
+
+        // Keep the worker's archive device independent of directory navigation.
+        std::unique_ptr<KArchive> archive(getKArchiveObject(url));
+        if (!archive || !archive->open(QIODevice::ReadOnly))
+            return false;
+        const auto *file = archive->directory()->file(path);
+        if (!file || !file->symLinkTarget().isEmpty())
+            return false;
+
+        const auto name = file->name();
+        if (name.isEmpty() || name == "." || name == ".." || name.contains('/') || name.contains('\\') || name.contains(QChar::Null))
+            return false;
+
+        const QDir folder(where.toLocalFile());
+        const auto target = folder.filePath(name);
+        if (QFileInfo::exists(target) || QFileInfo(target).isSymLink())
+            return false;
+
+        std::unique_ptr<QIODevice> source(file->createDevice());
+        QTemporaryFile output(folder.filePath(QStringLiteral(".extract-XXXXXX")));
+        if (!source || (!source->isOpen() && !source->open(QIODevice::ReadOnly)) || !output.open())
+            return false;
+
+        QByteArray buffer(64 * 1024, Qt::Uninitialized);
+        qint64 remaining = file->size();
+        while (remaining > 0)
+        {
+            const auto count = source->read(buffer.data(), qMin<qint64>(remaining, buffer.size()));
+            if (count <= 0 || output.write(buffer.constData(), count) != count)
+                return false;
+            remaining -= count;
+        }
+        if (remaining != 0 || !output.flush() || !output.rename(target))
+            return false;
+        output.setAutoRemove(false);
+        return true;
+    }));
 }
 
 void CompressedFile::setCurrentPath(QString currentPath)
@@ -1078,7 +1132,8 @@ void CompressedFile::startPendingOpen()
                     {FMH::MODEL_KEY::LABEL, item->name()},
                     {FMH::MODEL_KEY::ICON, item->isDirectory() ? "folder" : FMStatic::getIconName(item->name())},
                     {FMH::MODEL_KEY::DATE, item->date().toString()},
-                    {FMH::MODEL_KEY::PATH, QString(path + "%1/").arg(item->name())},
+                    {FMH::MODEL_KEY::SIZE, QString::number(item->isDirectory() ? 0 : static_cast<const KArchiveFile *>(item)->size())},
+                    {FMH::MODEL_KEY::PATH, path + item->name() + (item->isDirectory() ? QStringLiteral("/") : QString())},
                     {FMH::MODEL_KEY::USER, item->user()}});
             }
         }

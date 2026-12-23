@@ -249,3 +249,7 @@ msgstr "Tiedosto on jo olemassa. Kokeile toista nimeä."
 #, kde-format
 msgid "Looks good"
 msgstr "Hyvältä näyttää"
+
+#: src/controls/ArchivePage.qml:54
+msgid "Extraction completed."
+msgstr "Purkaminen valmistui."

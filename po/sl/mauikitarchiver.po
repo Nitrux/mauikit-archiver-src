@@ -254,3 +254,7 @@ msgstr "Datoteka že obstaja. Poskusite z drugim imenom."
 #, kde-format
 msgid "Looks good"
 msgstr "Je videti dobro"
+
+#: src/controls/ArchivePage.qml:54
+msgid "Extraction completed."
+msgstr "Razširjanje je končano."

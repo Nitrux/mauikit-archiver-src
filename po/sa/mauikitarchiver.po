@@ -251,3 +251,7 @@ msgstr "सञ्चिका पूर्वमेव अस्ति । अ�
 #, kde-format
 msgid "Looks good"
 msgstr "उत्तमं दृश्यते"
+
+#: src/controls/ArchivePage.qml:54
+msgid "Extraction completed."
+msgstr "निष्कासनं सम्पन्नम्।"
