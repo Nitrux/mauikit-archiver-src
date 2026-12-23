@@ -123,7 +123,7 @@ Maui.InputDialog
         control.extracting = false
         if (ok)
         {
-            Maui.App.rootComponent.notify("archive-extract", i18n("Extraction complete"), control.displayPath(control.targetDirectoryPath))
+            Maui.App.rootComponent.notify("dialog-information", i18nd("mauikitarchiver", "Extraction complete"), control.displayPath(control.targetDirectoryPath))
             control.accept()
             return
         }

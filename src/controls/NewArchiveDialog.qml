@@ -127,10 +127,10 @@ Maui.InfoDialog
                                        control.close()
                                    }
 
-                                   Maui.App.rootComponent.notify(FM.FM.getIconName(url),
-                                                                 ok ? i18n("File compressed successfully") : i18n("Failed to compress"),
+                                   Maui.App.rootComponent.notify(ok ? "dialog-information" : FM.FM.getIconName(url),
+                                                                 ok ? i18nd("mauikitarchiver", "File compressed successfully") : i18n("Failed to compress"),
                                                                  control.displayPath(url),
-                                                                 [_compressSuccessAction])
+                                                                 ok ? [] : [_compressSuccessAction])
                                }
     }
 
